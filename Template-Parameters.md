@@ -66,6 +66,10 @@ export default class Panel extends Component {
 }
 ```
 
+## Allowing viewer to (temporarily) change the parameters
+
+The [`Legend`](Legend) component can display an UI similar to the panel configuration UI that allows the viewer to change the parameters for the currently viewed visualization. See the page of the [`Legend`](Legend) component for more details.
+
 ## Example
 
 With template parameters, even the simplest of templates (the “Hello World” example) can be made into a parametric template that displays a given message in a given color. To create a parametric template, we describe the template parameters using a JSON snippet which provides an array containing two parameter descriptors—one for the message to display, and one for the color to use:
