@@ -46,6 +46,9 @@ The following (optional) specifier field is only supported for the **`fieldset`*
   - Defaults to `"1 .. 1"` if unspecified.
   - Use `"0 .. 1"` for optional parameters.
 
+The following (optional) specifier field is only supported for the **`signal`** type:
+- `signalType`: *string* | *string[]*, allows to filter the signals and display only signals of certain type(s) in the selection table.
+
 ## Accessing Parameters
 The values of template parameters are stored in a *panel configuration object*. To make this object accessible to the template code, the template component needs to use the `@withPanelConfig` mixin from the `ivis` package. The component then provides a `getPanelConfig()` method which can be used to obtain the configuration object with panel-specific parameter values. The simplest way to display external configuration is to create a template which displays a JSON representation of the configuration object:
 
