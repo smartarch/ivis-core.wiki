@@ -46,8 +46,14 @@ The following (optional) specifier field is only supported for the **`fieldset`*
   - Defaults to `"1 .. 1"` if unspecified.
   - Use `"0 .. 1"` for optional parameters.
 
-The following (optional) specifier field is only supported for the **`signal`** type:
+The following (optional) specifier fields are only supported for the **`signal`** type:
+- `signalSet`: *string*, contains the name of the signal set to pick signal names from.
+- `signalSetRef`: *string*, contains the id of a parameter of type `signalSet` which is used to find the signal set from which to choose signal names. The id can be either relative to the `signal` parameter (in the same `fieldset`), or an absolute one (looks in the top-level parameters) which has to start with a `/` character.
 - `signalType`: *string* | *string[]*, allows to filter the signals and display only signals of certain type(s) in the selection table.
+
+The following specifier fields are only supported for the **`fieldset`** type:
+- `children`: *object[]*, contains parameter specifiers which define the structure of a value object. Depending on the cardinality of the corresponding fieldset parameter, accessing the parameter in the panel configuration object yields either a single value object, or an array of value objects. The specification of the child fields uses the same parameter specifiers as the top-level template parameters, but cannot include another fieldset. 
+- `flat`: *boolean*, if set to `true`, the parameter will be rendered without label and without a border encapsulating the field set.
 
 ## Accessing Parameters
 The values of template parameters are stored in a *panel configuration object*. To make this object accessible to the template code, the template component needs to use the `@withPanelConfig` mixin from the `ivis` package. The component then provides a `getPanelConfig()` method which can be used to obtain the configuration object with panel-specific parameter values. The simplest way to display external configuration is to create a template which displays a JSON representation of the configuration object:
