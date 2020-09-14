@@ -4,7 +4,7 @@
 
 - **`config`**: *Config* [R] – chart configuration object, specifies the data
   - *Config*:
-    - `bars`: *Bar[]* – configuration of one bar
+    - `bars`: *Bar[]* – array of configurations of the bars
   - *Bar*:
     - `label`: *string* [R] – label displayed below the bar and in the tooltip
     - `color`: *d3-color.color* – color of the bar
