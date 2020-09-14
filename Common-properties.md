@@ -3,6 +3,7 @@ This page lists properties which are common across the plotting components.
 ## Size and margins
 - **`height`**: *number* – the height of the chart in pixels
 - **`margin`**: *object* <code>{ top, bottom, left, right : <i>number</i> }</code> – Margins of the area in which the chart is displayed, in pixels. The axes of the chart are drawn inside the margins, so setting the margins to zero will hide the axes.  When specifying `margin`, all four sides must be set.
+
 The width of the component is determined by the width of its parent components and the browser window. It can also be modified using [CSS](#CSS). 
 
 ## CSS
