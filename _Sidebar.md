@@ -3,7 +3,11 @@
 
 ## Templates
 - [Data Access from Templates (Queries)](Data-Access-from-Templates-(Queries))
+- [Template Parameters](Template-Parameters)
+- [Templates Development Cheat Sheet](Templates-Development-Cheat-Sheet)
+
 ### Plotting Components
+- [*Common properties*](Common-properties)
 - [Line Chart](Line-Chart)
 - [Area Chart](Area-Chart)
 - [Pie Chart](Pie-Chart)
@@ -12,6 +16,7 @@
 - [Heamap](Heatmap)
 - [Scatter Plot](Scatter-Plot)
 - [Bubble Plot](Bubble-Plot)
+
 ### User Interface Components
 - [Legend](Legend)
 - [TimeRangeSelector](TimeRangeSelector)
