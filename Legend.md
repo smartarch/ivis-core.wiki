@@ -46,3 +46,4 @@ See the [Scatter plot with legend template example](https://github.com/smartarch
 - The `Legend` component also has the following properties:
   - `withConfiguratorForAllUsers`: `true`
   - `configSpec`: The specification of the panel parameters can be retrieved using the `getPanelConfigSpec()` method added by the [`@withPanelConfig` mixin](Template-Parameters#accessing-parameters). This method returns the whole array of panel parameter specification objects, so the appropriate item of this array has to be selected. If you want to allow the user to configure only a subset of the parameters inside the fieldset specified in the panel parameters, you have to set the `configSpec` manually to a [parameter specifier object](Template-Parameters).
+- Is is usually necessary to give the template the Elevated Access as otherwise the viewer would only have permission to display the signals which have been configured in the panel properties before loading the panel.
