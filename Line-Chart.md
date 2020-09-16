@@ -82,7 +82,7 @@ When you specify the signals inside the `config.signalSets` property, use the `a
 
 ### ...enable zoom and/or brush
 
-Use the `withZoom` and `withBrush` properties.
+Use the `withZoom` and `withBrush` properties. They are enabled by default.
 
 If zoom is enabled, the user can use the mouse wheel to zoom in and out. They can also drag the chart with the mouse to pan. Touchscreen controls (pinch zoom) are also available. When the visible region of the chart is changed, new data are fetched automatically after `zoomUpdateReloadInterval` milliseconds. Set the `zoomUpdateReloadInterval` to `null` to disable this behaviour.
 
@@ -120,3 +120,11 @@ Use the `tooltipContentComponent` or `tooltipContentRender` properties. See the 
     - `xScale` – the scale to convert values along the x-axis (time) into pixels on screen
     - `yScales` – the scaleS to convert values along the y-axis into pixels on screen, one for each axis in `config.yAxes`
     - `points`: *object* (with `cid`s of `config.signalSets` as keys) – data representing the points on the chart
+
+### ...draw extra data (fetched from the server) in the chart
+
+This is similar to the [previous section](#draw-marks-in-the-chart-area) with some additional steps:
+
+1. To fetch the data, use the `getExtraQueries` property. The function gets the `LineChart` object and the currently displayed time interval (`abs` argument in the `createChart` function) as its arguments and should return an array of [queries](Data-Access-from-Templates-(Queries)) (of shape { type, args }). The queries are then executed.
+
+2. To process the results of the queries, use the `prepareExtraData` property. This function gets the `LineChart` object, the results from the standard (`"timeSeries"`) queries and the results of the extra queries as its parameters. The results are then saved into the `LineChart`'s state, which can be then accessed as the `baseState` argument in the `createChart` function.
