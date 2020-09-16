@@ -9,9 +9,8 @@
     - `label`: *string* [R] – label displayed in the legend
     - `color`: *d3-color.color* [R] – color of the arc
     - `value`: *number* [R] – determines the size (angle) of the arc
-- **`height`**: *number* [R]
-- [**`margin`**: *Margin*](Common-properties#Margin)
-
+- [**`height`**: *number*](Common-properties#size-and-margins) [R]
+- [**`margin`**: *Margin*](Common-properties#size-and-margins)
 - **`getArcColor`**: *function* – Function to modify the color of the arc before rendering. Gets the `Arc.color` as argument and the returned value is used as fill color of each arc. *Note: this does NOT modify the color in the legend.*
 - **`getLabelColor`**: *function* – Gets the `Arc.color` as argument and the returned value is used as text color for the label.
 - **`legendWidth`**: *number* – width of the legend in pixels
