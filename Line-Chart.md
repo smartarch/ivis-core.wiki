@@ -46,8 +46,8 @@ Displays sensor data as points connected by lines.
 - **`onClick`**: *function* – *TBD*
 - **`tooltipContentComponent`**: *function* – React component rendered inside the tooltip, mutually exclusive with `tooltipContentRender`
 - **`tooltipContentRender`**: *function* – the returned value is rendered inside the tooltip, mutually exclusive with `tooltipContentComponent`
-- **`getExtraQueries`**: *function* – *TBD*
-- **`prepareExtraData`**: *function* – *TBD*
+- **`getExtraQueries`**: *function* – should return an array of extra queries to fetch data from the server (see [...draw extra data](#...draw-extra-data-(fetched-from-the-server)-in-the-chart) below)
+- **`prepareExtraData`**: *function* – processes the data from extra queries before they are saved into the state (see [...draw extra data](#...draw-extra-data-(fetched-from-the-server)-in-the-chart) below)
 - **`getSvgDefs`**: *function* – the function should return `<defs>` SVG element which is placed inside the chart's SVG
 - **`getGraphContent`**: *function* – gets the SVG for the content of the chart (see [...draw marks in the chart area](#...draw-marks-in-the-chart-area) below)
 - **`createChart`**: *function* – draws the data to the prepared SVG (see [...draw marks in the chart area](#...draw-marks-in-the-chart-area) below)
