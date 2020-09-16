@@ -36,7 +36,7 @@ Displays sensor data as points connected by lines.
   - *ToolTipExtraProps*:
     - `width`: *number* – determines the width of the tooltip box, defaults to `350`
 - **`withBrush`**: *boolean* – enables selecting part of a chart to zoom in, defaults to `true`
-- **`withZoom`**: ** – enables zoom
+- **`withZoom`**: *boolean* – enables zoom
 - **`zoomUpdateReloadInterval`**: *number* – milliseconds after the last zoom event ends before new data are fetched; set to `null` to disable automatic updates of the data
 - **`controlTimeIntervalChartWidth`**: *boolean* – *TBD*, defaults to `true`
 - **`lineVisibility`**: *function* – determines whether lines and points are visible, defaults to `lineWithoutPointsAndPointsOnNoAggregation()`
