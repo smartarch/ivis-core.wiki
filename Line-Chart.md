@@ -28,6 +28,7 @@ Displays sensor data as points connected by lines.
     - `enabled`: *boolean* – the signal is shown if `true` or `undefined`
     - `axis`: *number* – index of an axis for the signal values, defaults to `0`
     - `color`: *d3-color.color* – color of the line
+    - `lineWidth`: *number* – width of the line
 - **`height`**: *number* – the height of the chart in pixels, defaults to `500`
 - [**`margin`**: *Margin*](Common-properties#size-and-margins)
 - **`withToolTip`**: *boolean* – enables a tooltip displaying signal values, defaults to `true`
@@ -37,20 +38,22 @@ Displays sensor data as points connected by lines.
 - **`withBrush`**: *boolean* – enables selecting part of a chart to zoom in, defaults to `true`
 - **`withZoom`**: ** – enables zoom
 - **`zoomUpdateReloadInterval`**: *number* – milliseconds after the last zoom event ends before new data are fetched; set to `null` to disable automatic updates of the data
-- **`controlTimeIntervalChartWidth`**: *boolean* – *TBD*
-- **`lineVisibility`**: *function* – *TBD*
+- **`controlTimeIntervalChartWidth`**: *boolean* – *TBD*, defaults to `true`
+- **`lineVisibility`**: *function* – determines whether lines and points are visible, defaults to `lineWithoutPointsAndPointsOnNoAggregation()`
+  - recommended values (can be imported from `ivis` package): `lineWithoutPointsAndPointsOnNoAggregation()`, `lineWithPointsOnHover()`, `lineWithoutPoints()`, `nolineWithPointsAlways()`
 - **`contentComponent`**: *function* – *TBD*
 - **`contentRender`**: *function* – *TBD*
 - **`onClick`**: *function* – *TBD*
-- **`tooltipContentComponent`**: *function* – *TBD*
-- **`tooltipContentRender`**: *function* – *TBD*
+- **`tooltipContentComponent`**: *function* – React component to be rendered inside tooltip, mutualy exclusive with `tooltipContentRender`
+- **`tooltipContentRender`**: *function* – function to get the tooltip content, mutualy exclusive with `tooltipContentComponent`
 - **`getExtraQueries`**: *function* – *TBD*
 - **`prepareExtraData`**: *function* – *TBD*
 - **`getSvgDefs`**: *function* – *TBD*
 - **`getGraphContent`**: *function* – *TBD*
 - **`createChart`**: *function* – *TBD*
-- **`compareConfigs`**: *function* – *TBD*
-- **`lineCurve`**: *function* – *TBD*
+- **`compareConfigs`**: *function* – function to be used when comparing changes in `config` property, called only if the default comparison function doesn't find any differences 
+- **`lineCurve`**: *function* ([*d3-shape.curve**](https://github.com/d3/d3-shape#curves)) – line interpolation between the data points, defaults to `d3-shape.curveLinear` (straight line)
+- **`lineWidth`**: *number* – the width of lines in chart (used only if line width is not set in *Signal* config), defaults to `1.5`
 
 ## How to...
 
@@ -84,3 +87,13 @@ Use the `withZoom` and `withBrush` properties.
 If zoom is enabled, the user can use the mouse wheel to zoom in and out. They can also drag the chart with the mouse to pan. Touchscreen controls (pinch zoom) are also available. When the visible region of the chart is changed, new data are fetched automatically after `zoomUpdateReloadInterval` milliseconds. Set the `zoomUpdateReloadInterval` to `null` to disable this behaviour.
 
 If brush is enabled, the user can draw a region with their mouse and the chart will zoom to that region. The CTRL key must be held down to enable this behaviour.
+
+### ...change the chart's look
+
+- The color of the lines can be set in the `color` property of the *Signal*.
+- The width of the lines can be set in the `lineWidth` property of the *Signal* or in the `lineWidth` property of the chart (for all signals).
+- The interpolation of the lines between points (e.g. using a curve instead of straight line) can be set using the `lineCurve` property. See [d3-shape Curves](https://github.com/d3/d3-shape#curves) for list of available curves. 
+
+### ...change the tooltip
+
+Use the `tooltipContentComponent` or `tooltipContentRender` properties. See the `TooltipContent` class in `TimeBasedChartBase.js` file for reference (that is the default tooltip).
