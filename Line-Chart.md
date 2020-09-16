@@ -28,23 +28,16 @@ Displays sensor data as points connected by lines.
     - `enabled`: *boolean* – the signal is shown if `true` or `undefined`
     - `axis`: *number* – index of an axis for the signal values, defaults to `0`
     - `color`: *TODO*
-
-*TBD*`
-
-- **``**: ** – 
-- **``**: ** – 
-
-height: number, the height of the chart in pixels, defaults to 500
-margin: Margin, holds the dimensions of chart margins in pixels, defaults to 60 on the left, 5 on the right, 5 at the top, and 20 at the bottom
-Margin
-left, right, top, bottom: number
-withToolTip: boolean, enables a tooltip displaying signal values, defaults to true
-toolTipExtraProps: ToolTipProps, extra properties for the tooltip
-ToolTipExtraProps
-width: number, determines the width of the tooltip box, defaults to 350
-withBrush: boolean, enables selecting part of a chart to zoom in, defaults to true
-controlTimeIntervalChartWidth: boolean, …
-lineVisibility: function, ...
+- **`height`**: *number* – the height of the chart in pixels, defaults to `500`
+- [**`margin`**: *Margin*](Common-properties#size-and-margins)
+- **`withToolTip`**: *boolean* – enables a tooltip displaying signal values, defaults to `true`
+- **`toolTipExtraProps`**: *ToolTipProps* – extra properties for the tooltip
+  - *ToolTipExtraProps*:
+    - `width`: *number* – determines the width of the tooltip box, defaults to `350`
+- **`withBrush`**: *boolean* – enables selecting part of a chart to zoom in, defaults to `true`
+- **`withZoom`**: ** – enables zoom
+- **`controlTimeIntervalChartWidth`**: *boolean* – *TBD*
+- **`lineVisibility`**: *function* – *TBD*
 
 ## How to...
 ### ...set the limits of y-axis
