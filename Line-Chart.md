@@ -41,16 +41,16 @@ Displays sensor data as points connected by lines.
 - **`controlTimeIntervalChartWidth`**: *boolean* – *TBD*, defaults to `true`
 - **`lineVisibility`**: *function* – determines whether lines and points are visible, defaults to `lineWithoutPointsAndPointsOnNoAggregation()`
   - recommended values (can be imported from `ivis` package): `lineWithoutPointsAndPointsOnNoAggregation()`, `lineWithPointsOnHover()`, `lineWithoutPoints()`, `nolineWithPointsAlways()`
-- **`contentComponent`**: *function* – *TBD*
-- **`contentRender`**: *function* – *TBD*
+- **`contentComponent`**: *function* – React component rendered on top of the chart, mutually exclusive with `contentRender`
+- **`contentRender`**: *function* – the returned value is rendered on top of the chart, mutually exclusive with `contentComponent`
 - **`onClick`**: *function* – *TBD*
-- **`tooltipContentComponent`**: *function* – React component to be rendered inside tooltip, mutualy exclusive with `tooltipContentRender`
-- **`tooltipContentRender`**: *function* – function to get the tooltip content, mutualy exclusive with `tooltipContentComponent`
+- **`tooltipContentComponent`**: *function* – React component rendered inside the tooltip, mutually exclusive with `tooltipContentRender`
+- **`tooltipContentRender`**: *function* – the returned value is rendered inside the tooltip, mutually exclusive with `tooltipContentComponent`
 - **`getExtraQueries`**: *function* – *TBD*
 - **`prepareExtraData`**: *function* – *TBD*
-- **`getSvgDefs`**: *function* – *TBD*
-- **`getGraphContent`**: *function* – *TBD*
-- **`createChart`**: *function* – *TBD*
+- **`getSvgDefs`**: *function* – the function should return `<defs>` SVG element which is placed inside the chart's SVG
+- **`getGraphContent`**: *function* – gets the SVG for the content of the chart (see [...draw marks in the chart area](#...draw-marks-in-the-chart-area) below)
+- **`createChart`**: *function* – draws the data to the prepared SVG (see [...draw marks in the chart area](#...draw-marks-in-the-chart-area) below)
 - **`compareConfigs`**: *function* – function to be used when comparing changes in `config` property, called only if the default comparison function doesn't find any differences 
 - **`lineCurve`**: *function* ([*d3-shape.curve**](https://github.com/d3/d3-shape#curves)) – line interpolation between the data points, defaults to `d3-shape.curveLinear` (straight line)
 - **`lineWidth`**: *number* – the width of lines in chart (used only if line width is not set in *Signal* config), defaults to `1.5`
@@ -97,3 +97,26 @@ If brush is enabled, the user can draw a region with their mouse and the chart w
 ### ...change the tooltip
 
 Use the `tooltipContentComponent` or `tooltipContentRender` properties. See the `TooltipContent` class in `TimeBasedChartBase.js` file for reference (that is the default tooltip).
+
+### ...draw marks in the chart area
+
+1. If you need any `<defs>` in your SVG, specify them using the `getSvgDefs` property. The function should return the `<defs>` SVG element.
+
+2. Use the `getGraphContent` property to prepare the SVG for your marks. When this function is called, the data and the axes of the chart are not prepared yet so you don't have access to them (that is done in the `createChart` function, see step 3). This property is a function which gets the `LineChart` and the `paths` (SVG prepared for the lines) as arguments and the returned value is rendered inside the chart area. If you modify this function, you should always return the `paths`, otherwise the rendering of the lines of the `LineChart` will result in an exception. Example (the marks will be rendered behind the lines):
+    ```js
+    const getGraphContent = (base, paths) => {
+      return [
+        <g ref={node => base.marks = select(node)} key="marks" />,
+        ...paths
+      ];
+    };
+    ```
+
+3. The `createChart` function is called whenever the chart needs to be redrawn. Use it to draw the marks to the prepared SVG. The `createChart` function has the following arguments:
+    - `base`: *LineChart* – the `LineChart` object
+    - `signalSetsData`: *object* (with `cid`s of `config.signalSets` as keys) – the data returned from the server
+    - `baseState`: *object* – the `state` of the `LineChart` object
+    - `abs` – the time interval currently visible in the chart
+    - `xScale` – the scale to convert values along the x-axis (time) into pixels on screen
+    - `yScales` – the scaleS to convert values along the y-axis into pixels on screen, one for each axis in `config.yAxes`
+    - `points`: *object* (with `cid`s of `config.signalSets` as keys) – data representing the points on the chart
