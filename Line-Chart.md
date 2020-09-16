@@ -6,10 +6,10 @@ Displays sensor data as points connected by lines.
 
 - **`config`**: *Config* – chart configuration object describing axes and signals
   - *Config*:
-    - `yAxes`: *Axis[]* – an array of axis configuration objects
+    - `yAxes`: *Axis[]* – an array of axis configuration objects, defaults to `[{ visible: true }]` (one axis for all the data)
     - `signalSets`: *SignalSet[]* – an array of signal set specifications
   - *Axis*:
-    - `visible`: *boolean* – determines if the axis is visible, defaults to `true`
+    - `visible`: *boolean* – determines if the axis is visible, defaults to `false`
     - `label`: *string* – a label to display next to the axis
     - `labelOffset`: *number* – offset of the axis label from the axis, defaults to `40`
     - `includedMin`: *number* – a value that is always displayed on the axis. The real minimum of the axis can be lower if there are lower values in the data.
@@ -27,7 +27,7 @@ Displays sensor data as points connected by lines.
     - `label`: *string* – signal label, the signal is only shown if not null *TODO: check*
     - `enabled`: *boolean* – the signal is shown if `true` or `undefined`
     - `axis`: *number* – index of an axis for the signal values, defaults to `0`
-    - `color`: *TODO*
+    - `color`: *d3-color.color* – color of the line
 - **`height`**: *number* – the height of the chart in pixels, defaults to `500`
 - [**`margin`**: *Margin*](Common-properties#size-and-margins)
 - **`withToolTip`**: *boolean* – enables a tooltip displaying signal values, defaults to `true`
@@ -36,10 +36,30 @@ Displays sensor data as points connected by lines.
     - `width`: *number* – determines the width of the tooltip box, defaults to `350`
 - **`withBrush`**: *boolean* – enables selecting part of a chart to zoom in, defaults to `true`
 - **`withZoom`**: ** – enables zoom
+- **`zoomUpdateReloadInterval`**: *number* – milliseconds after the last zoom event ends before new data are fetched; set to `null` to disable automatic updates of the data
 - **`controlTimeIntervalChartWidth`**: *boolean* – *TBD*
 - **`lineVisibility`**: *function* – *TBD*
+- **`contentComponent`**: *function* – *TBD*
+- **`contentRender`**: *function* – *TBD*
+- **`onClick`**: *function* – *TBD*
+- **`tooltipContentComponent`**: *function* – *TBD*
+- **`tooltipContentRender`**: *function* – *TBD*
+- **`getExtraQueries`**: *function* – *TBD*
+- **`prepareExtraData`**: *function* – *TBD*
+- **`getSvgDefs`**: *function* – *TBD*
+- **`getGraphContent`**: *function* – *TBD*
+- **`createChart`**: *function* – *TBD*
+- **`compareConfigs`**: *function* – *TBD*
+- **`lineCurve`**: *function* – *TBD*
 
 ## How to...
+
+### ...set the signalSets from which the data are fetched
+
+Use the `config.signalSets` property. You can also set the labels and colors of the signals there.
+
+See the [Linechart template example](https://github.com/smartarch/ivis-core/tree/devel/examples#linechart) for an example of how this can be done using the panel parameters. 
+
 ### ...set the limits of y-axis
 
 Set the `config.yAxes` property. All the values are in the same units as the data. The minimum and maximum of the axis are computed as follows:
@@ -50,3 +70,17 @@ Set the `config.yAxes` property. All the values are in the same units as the dat
 #### Set the limits to exact values
 
 Set both the `includedMin` and `limitMin` (or `includedMax` and `aboveMax`) to the same value.
+
+### ...use different y-axes for different signals
+
+Prepare the axes in the `config.yAxes` property (one item in the array for each axis – up to 4 axes can be rendered simultaneously). If you don't want to set the labels or limits of the axes, you can just put `{ visible: true }` (for each axis) there, the limits will be determined from the data.
+
+When you specify the signals inside the `config.signalSets` property, use the `axis` field of *Signal* configuration to set the axis for the signal. This field is an index of the axis in the `config.yAxes` array.
+
+### ...enable zoom and/or brush
+
+Use the `withZoom` and `withBrush` properties.
+
+If zoom is enabled, the user can use the mouse wheel to zoom in and out. They can also drag the chart with the mouse to pan. Touchscreen controls (pinch zoom) are also available. When the visible region of the chart is changed, new data are fetched automatically after `zoomUpdateReloadInterval` milliseconds. Set the `zoomUpdateReloadInterval` to `null` to disable this behaviour.
+
+If brush is enabled, the user can draw a region with their mouse and the chart will zoom to that region. The CTRL key must be held down to enable this behaviour.
