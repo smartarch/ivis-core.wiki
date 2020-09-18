@@ -27,6 +27,8 @@ A signal set can contain additional signals that are computed from other signals
 
 To create a computed signal, go to the signalSet settings and create a new signal in the *Signals* tab of the desired signalSet. The *Source* has to be set to **`Derived`**. Then fill in the *Painless script* code.
 
+To get the other signals from the signalSet, use `{{signal_id}}` in the Painless script.
+
 #### Clamp values
 
 Let's assume that there exists a signal with Id `example_signal_id` and we want to clamp its values to a range of [-2.0, 2.0]:
@@ -38,6 +40,6 @@ return Math.min(Math.max(doc.{{example_signal_id}}.value, -2.0), 2.0)
 
 Let's assume that there exists a signal with Id `example_signal_id` and we want to filter out values equal to zero:
 ```
-if (doc['{{soil_humidity}}'].value == 0) return [];
-return doc['{{soil_humidity}}'].value;
+if (doc['{{example_signal_id}}'].value == 0) return [];
+return doc['{{example_signal_id}}'].value;
 ```
