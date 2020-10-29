@@ -1,4 +1,6 @@
-# IVIS Concepts
+*This should be copy of the CONCEPTS.md file*
+
+# Concepts
 IVIS framework has been designed around several concepts, namely:
  - for data visualization
     - workspace
