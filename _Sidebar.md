@@ -1,5 +1,6 @@
 ## General
 - [Local installation for development](Local-installation-for-development)
+- [Concepts](Concepts)
 
 ## Templates
 - [Data Access from Templates (Queries)](Data-Access-from-Templates-(Queries))
