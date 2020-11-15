@@ -30,3 +30,21 @@ If `Bar.color` is set, it is used as the fill color for the bar. If it is not se
 ## Setting the data to display
 
 To set the data, use the `config` property and set the `label` and `value` of each bar. This chart does not fetch any data from the server, it only displays the data it got through its properties.
+
+## Example
+
+```javascript
+<StaticBarChart 
+  config={{
+    bars: [
+      {label: "Tea",
+       color: rgb(50,205,50),
+       value: 5},
+      {label: "Coffee",
+       color: rgb(222,184,135),
+       value: 10},
+    ]
+  }}
+  height={300}
+/>
+```
