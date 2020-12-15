@@ -1,5 +1,7 @@
 # `StaticPieChart` component.
 
+![Pie Chart](./img/piechart.png "Pie chart")
+
 ## Properties
 
 - **`config`**: *Config* [R] – chart configuration object, specifies the data

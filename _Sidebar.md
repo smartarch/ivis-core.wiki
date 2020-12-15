@@ -15,7 +15,7 @@
 - [Pie Chart](Pie-Chart)
 - [Bar Chart](Bar-Chart)
 - [Histogram](Histogram)
-- [Heamap](Heatmap)
+- [Heatmap](Heatmap)
 - [Scatter Plot](Scatter-Plot)
 - [Bubble Plot](Bubble-Plot)
 

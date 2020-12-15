@@ -2,6 +2,8 @@
 
 Displays sensor data as points connected by lines.
 
+![Line chart](./img/linechart.png "Line chart")
+
 ## Properties
 
 - **`config`**: *Config* – chart configuration object describing axes and signals

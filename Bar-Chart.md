@@ -1,5 +1,7 @@
 # `StaticBarChart` component.
 
+![Bar Chart](./img/barchart.png "Bar chart")
+
 ## Properties
 
 - **`config`**: *Config* [R] – chart configuration object, specifies the data
