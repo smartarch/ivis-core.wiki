@@ -40,12 +40,12 @@ Displays sensor data as points connected by lines.
 - **`withBrush`**: *boolean* – enables selecting part of a chart to zoom in, defaults to `true`
 - **`withZoom`**: *boolean* – enables zoom
 - **`zoomUpdateReloadInterval`**: *number* – milliseconds after the last zoom event ends before new data are fetched; set to `null` to disable automatic updates of the data
-- **`controlTimeIntervalChartWidth`**: *boolean* – *TBD*, defaults to `true`
+- **`controlTimeIntervalChartWidth`**: *boolean* – *TODO*, defaults to `true`
 - **`lineVisibility`**: *function* – determines whether lines and points are visible, defaults to `lineWithoutPointsAndPointsOnNoAggregation()`
   - recommended values (can be imported from `ivis` package): `lineWithoutPointsAndPointsOnNoAggregation()`, `lineWithPointsOnHover()`, `lineWithoutPoints()`, `nolineWithPointsAlways()`
 - **`contentComponent`**: *function* – React component rendered on top of the chart, mutually exclusive with `contentRender`
 - **`contentRender`**: *function* – the returned value is rendered on top of the chart, mutually exclusive with `contentComponent`
-- **`onClick`**: *function* – *TBD*
+- **`onClick`**: *function* – *TODO*
 - **`tooltipContentComponent`**: *function* – React component rendered inside the tooltip, mutually exclusive with `tooltipContentRender`
 - **`tooltipContentRender`**: *function* – the returned value is rendered inside the tooltip, mutually exclusive with `tooltipContentComponent`
 - **`getExtraQueries`**: *function* – should return an array of extra queries to fetch data from the server (see [...draw extra data](#draw-extra-data-fetched-from-the-server-in-the-chart) below)

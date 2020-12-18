@@ -44,11 +44,11 @@ Most of the properties are similar to [`LineChart`](Line-Chart).
 - **`zoomUpdateReloadInterval`**: *number* – milliseconds after the last zoom event ends before new data are fetched; set to `null` to disable automatic updates of the data
 - **`contentComponent`**: *function* – React component rendered on top of the chart, mutually exclusive with `contentRender`
 - **`contentRender`**: *function* – the returned value is rendered on top of the chart, mutually exclusive with `contentComponent`
-- **`onClick`**: *function* – *TBD*
+- **`onClick`**: *function* – *TODO*
 - **`tooltipContentComponent`**: *function* – React component rendered inside the tooltip, mutually exclusive with `tooltipContentRender`
 - **`tooltipContentRender`**: *function* – the returned value is rendered inside the tooltip, mutually exclusive with `tooltipContentComponent`
 - **`lineCurve`**: *function* ([*d3-shape.curve**](https://github.com/d3/d3-shape#curves)) – line interpolation between the data points, defaults to `d3-shape.curveLinear` (straight line)
-- **`signalAgg`**: *string* – *TBD*, defaults to `"avg"`.
+- **`signalAgg`**: *string* – *TODO*, defaults to `"avg"`.
 - **`prepareData`**: *function* – function to process the results of queries before rendering them. The data are in the second argument, and the function must modify the object with the data. The return value is discarded.
 
 ## How to...

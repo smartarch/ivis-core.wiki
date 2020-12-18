@@ -3,8 +3,8 @@ The `TimeContext` component is used to filter the displayed data by a selected t
 ## Properties
 
 - **`initialIntervalSpec`**: see [below](#set-the-initial-time-interval)
-- **`intervalNames`**: *TBD*
-- **`getMinAggregationInterval`**: *TBD*
+- **`intervalNames`**: *TODO*
+- **`getMinAggregationInterval`**: *TODO*
 - **`configPath`**: *array* of *strings* – path to the config property to which the current interval is saved. Use this if you need multiple independent `TimeContext`s in the same visualization. Defaults to `["timeContext"]`.
 
 ## How to...

@@ -221,7 +221,7 @@ Response:
 
 The aggs query is used to perform aggregations and retrieve results. 
 
-If no `agg_type` is specified, the default bucket aggregation (histogram) is used. In this case, the `maxBucketCount` or `step` & `offset` (*TBD*) or `bucketGroup` (*TBD*) must be specified.
+If no `agg_type` is specified, the default bucket aggregation (histogram) is used. In this case, the `maxBucketCount` or `step` & `offset` (*TODO*) or `bucketGroup` (*TODO*) must be specified.
 
 Here are the currently supported `agg_type`s:
 
@@ -251,12 +251,12 @@ Returns the number of records with given percentile. Percentiles show the point 
 
 ## timeSeriesPoint
 
-*TBD*
+*TODO*
 
 ## timeSeries
 
-*TBD*
+*TODO*
 
 ## timeSeriesSummary
 
-*TBD*
+*TODO*
