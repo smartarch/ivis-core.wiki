@@ -3,8 +3,8 @@ We currently offer the following plotting components:
 - [Line Chart](Line-Chart)<br/>
   ![Line chart](./img/linechart.png "Line chart")
   
-- [Area Chart](Area-Chart)<br/>
-  ![Area chart](./img/area.png "Area chart")
+- [Stacked Area Chart](Stacked-Area-Chart)<br/>
+  ![Stacked area chart](./img/area.png "Stacked area chart")
   
 - [Pie Chart](Pie-Chart)<br/>
   ![Pie Chart](./img/piechart.png "Pie chart")

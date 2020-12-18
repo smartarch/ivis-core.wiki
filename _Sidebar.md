@@ -11,7 +11,7 @@
 ### Plotting Components
 - [*Common properties*](Common-properties)
 - [Line Chart](Line-Chart)
-- [Area Chart](Area-Chart)
+- [Stacked Area Chart](Stacked-Area-Chart)
 - [Pie Chart](Pie-Chart)
 - [Bar Chart](Bar-Chart)
 - [Histogram](Histogram)

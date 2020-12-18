@@ -6,3 +6,4 @@ Welcome to the ivis-core wiki!
     
 - [Basic concepts](Concepts)
 - [Visualization components](Visualization-components)
+- [Examples](https://github.com/smartarch/ivis-core/tree/devel/examples)
