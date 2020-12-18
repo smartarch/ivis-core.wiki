@@ -5,4 +5,4 @@ The `TimeRangeSelector` component doesn't have any properties.
 ## How to...
 ### ...set the initial time interval
 
-See [TimeContext](TimeContext).
+See [TimeContext](TimeContext#set-the-initial-time-interval).
