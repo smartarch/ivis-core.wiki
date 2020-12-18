@@ -10,7 +10,7 @@ The data from the IVIS server can be retrieved using queries. The `DataAccessSes
 - [**timeSeries**](#timeSeries),
 - [**timeSeriesSummary**](#timeSeriesSummary)
 
-Single query can be executed using the corresponding `getLatest*` method of `DataAccessSession`. Multiple queries can be executed at the same time using the `getLatestMixed` method which takes an array of queries (of shape `{ type, args }`) as its argument. 
+Single query can be executed using the corresponding `getLatest*` method of `DataAccessSession`. Multiple queries can be executed at the same time using the `getLatestMixed` method which takes an array of queries (of shape `{ type, args }`, `args` is an array with the arguments) as its argument. 
 
 ## docs
 

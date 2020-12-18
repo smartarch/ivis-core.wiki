@@ -22,3 +22,6 @@
 ### User Interface Components
 - [Legend](Legend)
 - [TimeRangeSelector](TimeRangeSelector)
+
+### Other Components
+- [TimeContext](TimeContext)
