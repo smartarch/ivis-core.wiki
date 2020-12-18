@@ -12,11 +12,12 @@ Displays a legend with signal labels and colors. The legend can be used to enabl
     - `labelAttr`: *string* – name of the configuration attribute holding the signal label, defaults to `"label"`. Only used if `labelFn` is undefined.
     - `colorFn`: *(object) => d3-color.color* – function that maps a configuration entry to signal color to be shown in the legend.
     - `colorAttr`: *string* – name of the configuration attribute holding the signal color, defaults to `"color"`. Only used if `colorFn` is undefined.
-    - `selectionAttr`: *string* – name of the configuration attribute holding the signal selection state, defaults to "enabled".
+    - `selectionAttr`: *string* – name of the configuration attribute holding the signal selection state, defaults to `"enabled"`.
 - **`withSelector`**: *boolean* – displays a checkbox next to signal color and label, which allows any signal to be selected or unselected for display. Defaults to `false`.
 - **`withConfigurator`**: *boolean* – allows the editing of the part of the panel configuration related to signal selection. If set to `true`, the `Legend` component must be provided with the definition of the configuration value (`configSpec`), which must match the respective part in the template configuration. The configurator is only shown to the users which have edit permissions to the panel.
 - **`withConfiguratorForAllUsers`**: *boolean* – same as `withConfigurator`, but the configurator is shown to all users (if they don't have the edit permission to the panel, they can still change the displayed signals, but can't save the changes).
 - **`configSpec`**: *object* – [template parameter specifier object](Template-Parameters) describing signal properties such as label, color, and selection state.
+- **`className`**: *string* – name of the CSS class to use for rendering the legend object
 - **`rowClassName`**: *string* – name of the CSS class to use for rendering legend rows, defaults to "col-12"
 
 ## How to...
