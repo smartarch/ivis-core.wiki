@@ -6,11 +6,14 @@ The data from the IVIS server can be retrieved using queries. The `DataAccessSes
 - [**histogram**](#histogram) – splits the signal into buckets and counts number of records in each bucket,
 - [**summary**](#summary) – metrics such as min, max, ...,
 - [**aggs**](#aggs) – aggregations (see below),
-- [**timeSeriesPoint**](#timeSeriesPoint),
-- [**timeSeries**](#timeSeries),
-- [**timeSeriesSummary**](#timeSeriesSummary)
+- [**timeSeriesPoint**](#timeSeriesPoint) – returns one point in the time series,
+- [**timeSeries**](#timeSeries) – time series in a selected interval,
+- [**timeSeriesSummary**](#timeSeriesSummary) – summary of the time series (minimum, maximum, average) on an interval.
 
-Single query can be executed using the corresponding `getLatest*` method of `DataAccessSession`. Multiple queries can be executed at the same time using the `getLatestMixed` method which takes an array of queries (of shape `{ type, args }`, `args` is an array with the arguments) as its argument. 
+Single query can be executed using the corresponding `getLatest*` method of `DataAccessSession`. Multiple queries can be executed at the same time using the `getLatestMixed` method which takes an array of queries (of shape `{ type, args }`, `args` is an array with the arguments) as its argument.
+
+For the time series queries, there are also `TimeSeriesProvider`, `TimeSeriesSummaryProvider`, `TimeSeriesPointProvider` and `TimeSeriesLimitedPointsProvider` which can be used if one does not have access to the current time interval selected in the `TimeContext`. 
+The current time interval is automatically added as a filter to the queries. Results are then rendered using the `renderFun` property.
 
 ## docs
 
@@ -251,7 +254,56 @@ Returns the number of records with given percentile. Percentiles show the point 
 
 ## timeSeriesPoint
 
-*TODO*
+*args:*
+
+- `sigSets`: object in which the keys are the `sigSetCid`s and values have the following properties:
+  - `tsSigCid`
+  - `signals`: array of `sigCid`s whose values will be returned
+  - `mustExist`: array of `sigCid`s which must exist (have value) in the records which are returned (optional)
+  - `horizon`: a `moment.duration` which sets the length of the time interval from which the data will be returned (optional)
+- `ts`: timestamp for filtering
+- `timeSeriesPointType`: value from `TimeSeriesPointType` enum, specifies whether the data should be before or after the timestamp
+
+*returns:* an object with `sigSetCid`s as keys and values have
+  - `ts`: timestamp of the data point (moment)
+  - `data`: an object with `sigCid`s (from `signals`) as keys and the corresponding values 
+
+This query returns one data point which is closest to the timestamp (`ts`). Depending on the `timeSeriesPointType`, it is the last value before the timestamp (`timeSeriesPointType.LTE` or `timeSeriesPointType.LT`) or the first value after the timestamp (`timeSeriesPointType.GTE` or `timeSeriesPointType.GT`).
+
+If the `horizon` parameter is specified, only that duration before or after the timestamp is considered. If there are no data points in the interval, an empty object is returned.
+
+### Example: timeSeriesPoint query
+
+Query (the latest data point from the last 10 seconds):
+```js
+const sigSets = {
+    "components_frequency": {
+        tsSigCid: "ts",
+        signals: ["cpu_freq", "gpu_freq", "online_cpus"],
+        horizon: duration(10, "s"),
+    }
+}
+const ts = moment(); // now
+const timeSeriesPointType = TimeSeriesPointType.LTE;
+
+const query = {
+    type: "timeSeriesPoint",
+    args: [ sigSets, ts, timeSeriesPointType ]
+}
+```
+Response:
+```json
+{
+    "components_frequency": {
+        "data": {
+            "cpu_freq": 1.77,
+            "gpu_freq": 0.98,
+            "online_cpus": 4
+        },
+        "ts": "2020-12-12T13:23:49.000Z" // this is a moment object
+    }
+}
+```
 
 ## timeSeries
 
