@@ -46,6 +46,9 @@ Each job once started receives attributes in JSON format on the standard input, 
       }
     }
   },
+  "owned": {
+    "signalSets": {}
+  },
   "es": {
     "host": "localhost",
     "port": "9200"
@@ -70,7 +73,7 @@ There are 5 main JSON objects in incoming data:
 `es` contains information about ElasticSearch instance. Under `host` is host's address and under `port` is port it is listening on.
 
 ### Job requests
-Job can send request to the IVIS core. Requests are accepted on the file descriptor 3 in JSON format and answer is received on the standard input.  There are 2 types of requests job can send:
+Job can send request to the IVIS core. Requests are accepted on the file descriptor 3 in JSON format and answer is received on the standard input. There are 2 types of requests job can send:
 - `store_state` 
 - `create_signals`
 
@@ -205,6 +208,15 @@ answer:
     "fields": {
       "created_signal": "s25"
      }
+  }
+}
+```
+
+Once the requested signal sets or signals are created they appear in the `owned` attribute:
+```json
+"owned": {
+  "signalSets": {
+    "created_set1": {}
   }
 }
 ```
