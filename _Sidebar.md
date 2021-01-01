@@ -9,7 +9,8 @@
 - [Templates Development Cheat Sheet](Templates-Development-Cheat-Sheet)
 
 ## Tasks and Jobs
-- [Tasks and Jobs introduction](Tasks-and-Jobs)
+- [Introduction](Tasks-and-Jobs)
+- [Tasks API](Tasks-API)
 
 ### Plotting Components
 - [*Common properties*](Common-properties)
