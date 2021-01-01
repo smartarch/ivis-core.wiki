@@ -1,3 +1,22 @@
+# Introduction
+Tasks and Jobs are entities used for data processing. With them it is possible to write custom programs to process existing data or gather additional data from other resources. A task is the element containing code, files and definition of parameters. A task itself can't be run. For code execution a creation of a job is required. The job specifies all the required parameters and allows to setup execution related options.
+
+## Task
+Each task has a type. Based on its type it is handled accordingly. For example two different types may have just different libraries available or they may use completely different programming languages. A task can't be run by itself. To run a task we need to create a Job.
+
+## Job
+A job holds configuration parameters for a task. There can be multiple jobs for the same task each with their own settings and parameters. A job can be run and we can set conditions, mentioned previously, when it should happen automatically.
+
+The framework provides UI for coding and mechanism for running jobs when given conditions are met. Such conditions include:
+
+    Periodic trigger - run job once every set period of time
+    Signal set trigger - run if new data are added to selected signal set
+    Minimal interval - on execution command job runs only if set interval has passed since the last run
+    Delay - on execution command job waits given period of time before running
+
+
+
+
 ## Tasks API
 This section describes the task API for communication with IVIS core.
 
