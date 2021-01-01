@@ -1,8 +1,12 @@
-## Tasks API
-This section describes the task API for communication with IVIS core.
+This section describes the task API for communication with IVIS core. IVIS currently supports only Python for programming tasks (that will likely change in the future); therefore examples will be shown only for this case.
+
+## Task code
+For our code to be useful in the IVIS framework we need a way to communicate with IVIS core. All the communication is set up in a task's code. There will be explanation for the underlying technical details but you won't use them during actual development as you will be using the IVIS python library. This library significantly simplifies all communication with IVIS core.
+
+## API details
 
 ### Primary attributes 
-Each job once stared receives attributes in json format on the standard input, file descriptor 0. Example of data:
+Each job once started receives attributes in JSON format on the standard input, file descriptor 0. Example of data:
 ```json
 {
   "params": {
@@ -48,10 +52,11 @@ Each job once stared receives attributes in json format on the standard input, f
   }
 }
 ```
-There are 4 main JSON objects in incoming data: 
+There are 5 main JSON objects in incoming data: 
 - `params`
 - `entities`
 - `state`
+- `owned`
 - `es`
 
 `params` are parameters from the job being run that were set previously in GUI of the job's settings page. It is always a pair of parameter's identifier and selected value.
@@ -59,6 +64,8 @@ There are 4 main JSON objects in incoming data:
 `entities` have 2 JSON objects, `signalSets` and `signals`. Each signal set found in the parameters of the job is listed in the `signalSets` under his CID with 3 properties, `index`, that is corresponding index in the ElasticSearch, `name` and `namespace`. Each signal found in the parameters is listed in the `signals` object under CID of the signal set it belongs to under its CID with 3 properties, `field`, that is field in ElasticSearch in the index of its signal set, `name` and `namespace`.
 
 `state` is job's state stored in the ElasticSearch. Content of `state` depends completely on what is stored there in the job's code. More on that later. 
+
+`owned` contains all the entities created by this job. This process is described in the requests section.
 
 `es` contains information about ElasticSearch instance. Under `host` is host's address and under `port` is port it is listening on.
 
