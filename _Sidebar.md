@@ -8,6 +8,9 @@
 - [Template Parameters](Template-Parameters)
 - [Templates Development Cheat Sheet](Templates-Development-Cheat-Sheet)
 
+## Tasks and Jobs
+- [Tasks and Jobs introduction](Tasks-and-Jobs)
+
 ### Plotting Components
 - [*Common properties*](Common-properties)
 - [Line Chart](Line-Chart)
