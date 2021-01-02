@@ -239,12 +239,15 @@ owned = ivis.owned
 There are several helper functions for task's requests. For creating signal sets and signals there are:
 
 ```python
-create_signal_set(cid, namespace, name=None, description=None, record_id_template=None, signals=None)
-create_signal(signal_set_cid, cid, namespace, type, name=None, description=None, indexed=None, settings=None, weight_list=None, eight_edit=None, **extra_keys)
+ivis.create_signal_set(cid, namespace, name=None, description=None, record_id_template=None, signals=None)
+ivis.create_signal(signal_set_cid, cid, namespace, type, name=None, description=None, indexed=None, settings=None, weight_list=None, eight_edit=None, **extra_keys)
 ```
 These will create signal set and signal with given properties respectively. There is also functions for creating multiple at the same time.
 
 ```python
-create_signals(signal_sets=None, signals=None)
+ivis.create_signals(signal_sets=None, signals=None)
 ```
-At least one of `signal_sets` or `signals` have to be set.
+At least one of `signal_sets` or `signals` have to be set. There is also function for storing state.
+```python
+ivis.store_state(state)
+```
