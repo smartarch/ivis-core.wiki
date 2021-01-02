@@ -227,3 +227,24 @@ Instead of using the described API directly we will utilize IVIS python package.
 ```python
 from ivis import ivis
 ```
+Previously mentioned attributes are available as properties on `ivis` object. The `es` attribute is `elasticsearch` property and is isntantiated `Elasticsearch` class from the `elasticsearch` package.
+
+```python
+es = ivis.elasticsearch
+state = ivis.state
+params = ivis.parameters
+entities = ivis.entities
+owned = ivis.owned
+```
+There are several helper functions for task's requests. For creating signal sets and signals there are:
+
+```python
+create_signal_set(cid, namespace, name=None, description=None, record_id_template=None, signals=None)
+create_signal(signal_set_cid, cid, namespace, type, name=None, description=None, indexed=None, settings=None, weight_list=None, eight_edit=None, **extra_keys)
+```
+These will create signal set and signal with given properties respectively. There is also functions for creating multiple at the same time.
+
+```python
+create_signals(signal_sets=None, signals=None)
+```
+At least one of `signal_sets` or `signals` have to be set.
