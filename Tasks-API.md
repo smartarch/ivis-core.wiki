@@ -1,7 +1,7 @@
 This section describes the task API for communication with IVIS core. IVIS currently supports only Python for programming tasks (that will likely change in the future); therefore examples will be shown only for this case.
 
 ## Task code
-For our code to be useful in the IVIS framework we need a way to communicate with IVIS core. All the communication is set up in a task's code. There will be explanation for the underlying technical details but you won't use them during actual development as you will be using the IVIS python library. This library significantly simplifies all communication with IVIS core.
+For our code to be useful in the IVIS framework we need a way to communicate with IVIS core. All the communication is set up in a task's code. There will be explanation for the underlying technical details but you won't use them during actual development as you will be using the IVIS python package. This package significantly simplifies all communication with IVIS core.
 
 ## API details
 
@@ -219,4 +219,11 @@ Once the requested signal sets or signals are created they appear in the `owned`
     "created_set1": {}
   }
 }
+```
+
+## IVIS python package
+Instead of using the described API directly we will utilize IVIS python package. This library simplifies communication with the IVIS core. First we have to import it:
+
+```python
+from ivis import ivis
 ```
