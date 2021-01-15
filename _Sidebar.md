@@ -1,7 +1,6 @@
 ## General
 - [Local installation for development](Local-installation-for-development)
 - [Concepts](Concepts)
-- [Development Tips and Tricks](Development-Tips-and-Tricks)
 
 ## Templates
 - [Data Access from Templates (Queries)](Data-Access-from-Templates-(Queries))
@@ -29,3 +28,6 @@
 
 ### Other Components
 - [TimeContext](TimeContext)
+
+## For Developers
+- [Development Tips and Tricks](Development-Tips-and-Tricks)
