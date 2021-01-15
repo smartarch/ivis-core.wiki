@@ -249,7 +249,7 @@ These will create signal set and signal with given properties respectively. Ther
 ```python
 ivis.create_signals(signal_sets=None, signals=None)
 ```
-At least one of `signal_sets` or `signals` have to be set. On successful creation owned and entities attribute are updated with received specs of newly created entities.
+At least one of `signal_sets` or `signals` have to be set. On successful creation `owned` and `entities` attributes are updated with received specs of the newly created entities.
 
 There is also function for storing state.
 ```python
