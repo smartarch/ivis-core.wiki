@@ -5,4 +5,4 @@ In the files `client/src/lib/axios.js` and `server/app-builder.js` you can see h
 
 In the file `app-builder.js` is a section error handlers. If while handling client's request on the server error happens, it gets formatted here and is transferred to the client. Client uses the `axios.js` file, where errors from server are caught and rethrown on the client.
 
-Therefore the same client is thrown on the server as is on the client. You can also see there that normal, not InteroperableErrors, are handled similarly, but they keep just the error message.
+Therefore, the same error is thrown on the server as is on the client. You can also see there that normal, not InteroperableErrors, are handled similarly, but they keep just the error message.
