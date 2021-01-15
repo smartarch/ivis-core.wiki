@@ -1,4 +1,4 @@
-Here are some FAQ regarding architecture of the system.
+Here are some FAQ regarding architecture of the system. Answers may include some opinionated advices/howtos.
 
 ## What are InteropeableErrors?
 In the files `client/src/lib/axios.js` and `server/app-builder.js` you can see how are InteroperableErrors used for connecting server and client.  
