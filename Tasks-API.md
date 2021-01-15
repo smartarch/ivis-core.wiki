@@ -232,7 +232,7 @@ Previously mentioned attributes are available as properties on `ivis` object. Th
 ```python
 es = ivis.elasticsearch
 state = ivis.state
-params = ivis.parameters
+params = ivis.params
 entities = ivis.entities
 owned = ivis.owned
 ```
