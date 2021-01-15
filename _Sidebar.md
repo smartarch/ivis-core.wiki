@@ -31,3 +31,4 @@
 
 ## For Developers
 - [Development Tips and Tricks](Development-Tips-and-Tricks)
+- [FAQ](FAQ)
