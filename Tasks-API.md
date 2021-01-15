@@ -136,9 +136,11 @@ and received answer:
   "created_set": {
     "index": "signal_set_2",
     "type": "_doc",
-    "fields": {
-      "created_signal": "s3"
-     }
+    "signals": {
+      "created_signal": {
+        "field": "s3"
+      }
+    }
   }
 }
 ```
@@ -168,13 +170,13 @@ answer:
   "created_set1": {
     "index": "signal_set_23",
     "type": "_doc",
-    "fields": {
+    "signals": {
      }
   },
   "created_set2": {
     "index": "signal_set_24",
     "type": "_doc",
-    "fields": {
+    "signals": {
      }
   }
 }
@@ -205,8 +207,8 @@ answer:
   "existing_signal_set_cid": {
     "index": "signal_set_16",
     "type": "_doc",
-    "fields": {
-      "created_signal": "s25"
+    "signals": {
+      "created_signal": {"field": "s25"}
      }
   }
 }
