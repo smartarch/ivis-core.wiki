@@ -227,7 +227,7 @@ Instead of using the described API directly we will utilize IVIS python package.
 ```python
 from ivis import ivis
 ```
-Previously mentioned attributes are available as properties on `ivis` object. The `es` attribute is `elasticsearch` property and is isntantiated `Elasticsearch` class from the `elasticsearch` package.
+Previously mentioned attributes are available as properties on `ivis` object. The `es` attribute is `elasticsearch` property and is instantiated `Elasticsearch` class from the `elasticsearch` package.
 
 ```python
 es = ivis.elasticsearch
@@ -236,6 +236,8 @@ params = ivis.params
 entities = ivis.entities
 owned = ivis.owned
 ```
+
+### Task requests
 There are several helper functions for task's requests. For creating signal sets and signals there are:
 
 ```python
@@ -247,7 +249,9 @@ These will create signal set and signal with given properties respectively. Ther
 ```python
 ivis.create_signals(signal_sets=None, signals=None)
 ```
-At least one of `signal_sets` or `signals` have to be set. There is also function for storing state.
+At least one of `signal_sets` or `signals` have to be set. On successful creation owned and entities attribute are updated with received specs of newly created entities.
+
+There is also function for storing state.
 ```python
 ivis.store_state(state)
 ```
