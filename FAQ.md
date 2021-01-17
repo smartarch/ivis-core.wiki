@@ -1,7 +1,7 @@
 Here are some FAQ regarding architecture of the system. Answers may include some opinionated advices/howtos.
 
-## What are InteropeableErrors?
-In the files `client/src/lib/axios.js` and `server/app-builder.js` you can see how are InteroperableErrors used for connecting server and client.  
+## What are InteroperableError?
+In the files `client/src/lib/axios.js` and `server/app-builder.js` you can see how are InteroperableError used for connecting server and client.  
 
 In the file `app-builder.js` is a section error handlers. If while handling client's request on the server error happens, it gets formatted here and is transferred to the client. Client uses the `axios.js` file, where errors from server are caught and rethrown on the client.
 
