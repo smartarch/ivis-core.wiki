@@ -23,6 +23,9 @@ We currently offer the following plotting components:
   
 - [Bubble Plot](Bubble-Plot)<br/>
   ![Bubble plot](./img/bubble.png "Bubble plot")
+
+- [Gauge](Gauge)<br/>
+  ![Gauge](./img/gauge.png "Gauge")
   
 They can be used together with other components:
 - [Legend](Legend)
