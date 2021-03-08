@@ -6,6 +6,7 @@
 - [Data Access from Templates (Queries)](Data-Access-from-Templates-(Queries))
 - [Template Parameters](Template-Parameters)
 - [Templates Development Cheat Sheet](Templates-Development-Cheat-Sheet)
+- [SignalSet Metadata](SignalSet-Metadata)
 
 ## Tasks and Jobs
 - [Introduction](Tasks-and-Jobs)

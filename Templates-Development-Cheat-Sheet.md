@@ -53,3 +53,8 @@ export default class Panel extends Component {
 ## How to set default interval or aggregation?
 
 See [TimeRangeSelector](https://github.com/smartarch/ivis-core/wiki/TimeRangeSelector#set-the-initial-time-interval).
+
+## How to add metadata to SignalSet?
+
+See [SignalSet Metadata](SignalSet-Metadata).
+
