@@ -22,6 +22,9 @@
 - [Heatmap](Heatmap)
 - [Scatter Plot](Scatter-Plot)
 - [Bubble Plot](Bubble-Plot)
+- [Gauge](Gauge)
+- [Violin Plot](Violin-Plot)
+- [Box Plot](Box-Plot)
 
 ### User Interface Components
 - [Legend](Legend)

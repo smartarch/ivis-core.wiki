@@ -26,6 +26,12 @@ We currently offer the following plotting components:
 
 - [Gauge](Gauge)<br/>
   ![Gauge](./img/gauge.png "Gauge")
+
+- [Violin Plot](Violin-Plot)<br/>
+  ![Violin plot](./img/violin.png "Violin plot")
+
+- [Box Plot](Box-Plot)<br/>
+  ![Box plot](./img/box.png "Box plot")
   
 They can be used together with other components:
 - [Legend](Legend)
