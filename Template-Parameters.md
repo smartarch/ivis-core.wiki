@@ -20,6 +20,7 @@ Most parameter types supported by the framework represent simple value types (wi
 - `html` (*string*), holds a string value, defaults to "", rendered as a HTML editor
 - `json` (*string*), holds a string value, defaults to "", rendered as a JSON editor
 - `color` (*d3-color.color*), holds a color, defaults to `rgb(0,0,0,1)`, rendered as color picker
+- `option` (*string*), holds a string value from predefined list of possible values, rendered as dropdown
 
 The following specifier field is only supported for the **`boolean`** type:
 - `default`: *boolean*, represents the default value of a boolean parameter. If unset, the parameter will not be defined in the panel configuration object unless it is set to true.
@@ -29,6 +30,9 @@ The following specifier field is only supported for the **`number`** type:
 
 The following specifier field is only supported for the **`json`** and **`html`** types:
 - `height`: *number*, represents the height of the HTML or JSON editor (in lines of text).
+
+The following specifier field is only supported for the **`option`** type:
+- `options`: *{ key, value }[]*, allowed values of the parameter. The `key` is the value of the parameter, the `label` is rendered to the user in the dropdown.
 
 ## Special types
 
