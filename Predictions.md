@@ -17,4 +17,4 @@ Predictions allow the user to make automatic forecasts of the signal sets data. 
 
 ## Neural Networks
 
-The artificial neural networks are a popular machine learning tool for various applications. In IVIS, neural networks can be used to create predictions of multiple signals from the same signal set at the same time. See the more detailed documentation for the [Neural Networks](neural-networks/Neural-Networks).
+The artificial neural networks are a popular machine learning tool for various applications. In IVIS, neural networks can be used to create predictions of multiple signals from the same signal set at the same time. See the more detailed documentation for the [Neural Networks](Neural-Networks).

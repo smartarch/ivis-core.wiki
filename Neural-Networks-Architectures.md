@@ -6,7 +6,7 @@ The artificial neural networks (NNs) were first introduced by McCulloch and Pitt
 
 All of our models use only the last *O* observations to predict the *F* future values. The *O* and *F* can be set by the *Observations* and *Future predictions* fields respectively. If we denote by *S* the number of input signals and by *T* the number of target signals, the inputs of the networks are matrices with *S* rows and *O* columns and the outputs of the networks are matrices with *T* rows and *F* columns.
 
-![time windows](./img/time_windows.png "Time windows")
+![time windows](img/nn_time_windows.png "Time windows")
 
 ## Multilayer Perceptron (MLP)
 
@@ -20,7 +20,7 @@ Each of the connections between the neurons in the network has an associated wei
 
 As we work with a matrix of data in the input and the hidden layers are only lists of neurons, we have to flatten the inputs into a vector before we feed them into the network. Similarly, the outputs have to be reshaped from the output vector of the network to the time steps. 
 
-![MLP](./img/MLP.png "Multilayer perceptron")
+![MLP](img/nn_MLP.png "Multilayer perceptron")
 
 ### Residual connections
 
@@ -58,7 +58,7 @@ More than one layer of LSTM can be used to encode the sequence. In such case, th
 
 The picture shows an example of the architecture with two LSTM layers. For the purpose of the visualization, the LSTM layer has been unrolled, but notice that all the LSTM cells in each layer are actually the same LSTM cell with the input time steps fed one at the time.
 
-![LSTM](./img/LSTM.png "LSTM architecture")
+![LSTM](img/nn_LSTM.png "LSTM architecture")
 
 ### Recommended hyperparameters
 

@@ -15,7 +15,7 @@
 ### Predictions
 
 - [Predictions](Predictions)
-- [Neural Networks](neural-networks/Neural-Networks)
+- [Neural Networks](Neural-Networks)
 
 ## Visualizations
 
