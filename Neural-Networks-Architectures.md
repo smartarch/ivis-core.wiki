@@ -71,7 +71,7 @@ The picture shows an example of the architecture with two LSTM layers. For the p
 
 #### Related literature
 
-Our recommendations are again based on Lara-Benítez et al. [[2]](#2). They analyzed that networks with 2 hidden layers of LSTM perform significantly better than networks with other number of hidden layers. Their analysis also shows that one hidden layer is better than three or more hidden layers.
+Our recommendations are again based on Lara-Benítez et al. [[2]](#2). They analyzed that networks with 2 hidden layers of LSTM perform significantly better than networks with other number of hidden layers. Their analysis also shows that one hidden layer is better than three or more hidden layers. They also argue that, "In the case of LSTM models, it can be seen that the parameter choice has a minimal impact on the accuracy results."
 
 It should be noted that Lara-Benítez et al. [[2]](#2) only analyzed time series with one input/output signals. Vaidhyanathan [[5]](#5) in his predictions of a time series with 22 signals uses a single-layer LSTM with 294 neurons. We thus decided to recommend increasing the maximum number of neurons for series with multiple signals.
 
@@ -79,21 +79,37 @@ It should be noted that Lara-Benítez et al. [[2]](#2) only analyzed time series
 
 ## Convolutional Neural Networks (CNN)
 
+The *convolutional neural networks* (CNN) are a layered feed-forward architecture. The key difference from the MLP is in the way the successive layers are connected. The CNNs work with the original structure of the data -- the sequence of time steps. The neurons in each layer are also organized in a sequence. 
+
+Each neuron computes a convolution which means that the inputs of the neuron are only a small subset of the outputs from the previous layer which are close to this neuron. We can also view this as taking a small sliding window and moving it across the previous layer. For each window position, the output is computed and placed in the corresponding position in the sequence in the next layer, which preserves the structure of the data. Similarly to the multiple signals for each time step we have as the input, there can be multiple output of each window position. These are called *filters* in the CNNs.
+
+The other key concept of the convolutional layers is that the weights are shared among all the neurons in the same layer. In the sliding window point of view, we use the same window with the same weights to compute all the outputs in one layer.
+
+The last piece of the CNNs are the pooling layers. These are used to reduce the spacial dimensions of the data. They work similarly to the convolutional layers in the way that we take a sliding window and move it across the data. But this time, we move it by more than one item at the time, which means that a smaller number of output items are produced. The pooling layer can use weights similarly to the convolutional layers, but a max polling (taking the maximum of the window) or average pooling layers are used more often.
+
 ### Recommended hyperparameters
 
 #### Related literature
+
+Lara-Benítez et al. [[2]](#2) also tested the CNNs, so we can again base our hyperparameter recommendations on their work. "The prediction accuracy is proportional to the number of convolutional layers. The best results have been obtained with models with four layers.” They tested layers with 16, 32, and 64 filters and didn't get any significant impact on the performance. On the other hand, "Best predictions have been obtained from models without max-pooling, suggesting that this popular image-processing operation is not suitable for time series forecasting.” They used fixed kernel sizes (size of the convolution window) of 7-5-3-3 in their four-layer models.
+
+As we already mentioned in the description of MLP, the CNNs offer a great training time, not significantly worse than MLP and faster than the other architectures. [[2]](#2)
 
 ## Encoder-Decoder (ED)
 
-LSTM decoder 
+The *Encoder-Decoder* (ED) architecture is a direct improvement of the LSTM architecture mentioned above. The *encoder* is used to create a representation of the input sequence. This is usually done using one or more LSTM layers. The *decoder*'s job is to create predictions from the sequence representation. In the LSTM architecture described above, the *decoder* was just one dense layer.
 
-MLP decoder
+One of the options how to create a more advanced decoder is to use several dense layers. The MLP decoder works by adding hidden dense layers before the final output dense layer. We basically create an MLP to compute the predictions from the sequence representation.
+
+Other option is to use another RNN as the decoder, often with the same cells. The LSTM decoder consists of an LSTM layer which takes the sequence representation as its initial state. This time, we use the LSTM to produce as many outputs as necessary. Apart from the state, the LSTM cells also need inputs in order to produce outputs. One of the options is to give them some dummy inputs, such as a vector of zeros. The more advanced option is to use the prediction for the previous time step as the input for the next time step. This is called an autoregressive architecture. When training the network, so-called teacher forcing is used, which means that the correct outputs are used instead of the predictions as the inputs.
 
 ### Recommended hyperparameters
 
 #### Related literature
 
-The results of experiments of Hewamalage et al. [[6]](#6) shown that the dense layer decoder (as we use in the LSTM architecture) performed better than the LSTM decoder, "owing to the error accumulation issue associated with teacher forcing by the decoder." They did not test the LSTM decoder without teacher forcing nor the MLP decoder.
+The results of experiments of Hewamalage et al. [[6]](#6) shown that the dense layer decoder (as we use in the LSTM architecture) performed better than the LSTM decoder, "owing to the error accumulation issue associated with teacher forcing by the decoder." They did not test the LSTM decoder without teacher forcing nor the MLP decoder. Similar results of autoregressive model performing worse than the simple LSTM were obtained also in the Time series forecasting tutorial from TensorFlow [[7]](#7).
+
+In the work of Cook and Hall [[8]](#8), the ED architecture performed the best. Unfortunately, they don't provide details on the number of units in the LSTM cells and other hyperparameters.
 
 # Possible future improvements
 
@@ -120,5 +136,12 @@ Vaidhyanathan, Karthik. “Data-Driven Self-Adaptive Architecting Using Machine 
 
 <a id="6">[6]</a>
 Hewamalage, Hansika, Christoph Bergmeir, and Kasun Bandara. “Recurrent Neural Networks for Time Series Forecasting: Current Status and Future Directions.” International Journal of Forecasting 37, no. 1 (2021): 388–427. <https://doi.org/10.1016/j.ijforecast.2020.06.008>.
+
+<a id="7">[7]</a>
+The TensorFlow Authors. “Time Series Forecasting.” TensorFlow. Accessed September 4, 2021. <https://www.tensorflow.org/tutorials/structured_data/time_series>.
+
+<a id="8">[8]</a>
+Cook, Thomas R., and Aaron Smalter Hall. “Macroeconomic Indicator Forecasting with Deep Neural Networks.” Accessed August 29, 2021. <https://www.kansascityfed.org/research/research-working-papers/macroeconomic-indicator-forecasting-deep-neural-networks-2017/>.
+
 
 
