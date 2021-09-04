@@ -1,0 +1,124 @@
+The artificial neural networks (NNs) were first introduced by McCulloch and Pitts in 1943 [[1]](#1). Since then, numerous architectures of NNs were created for various tasks. For the task of time series forecasting (TSF), many architectures exist, so it is not possible to implement all of them in our framework. In the following sections, we provide a list of the implemented architectures with recommended values of hyperparameters, and we also list other architectures we considered for implementation. Out of the currently implemented architectures, **we recommended using the LSTM**.
+
+# Implemented architectures
+
+### The inputs and outputs of the models
+
+All of our models use only the last *O* observations to predict the *F* future values. The *O* and *F* can be set by the *Observations* and *Future predictions* fields respectively. If we denote by *S* the number of input signals and by *T* the number of target signals, the inputs of the networks are matrices with *S* rows and *O* columns and the outputs of the networks are matrices with *T* rows and *F* columns.
+
+![time windows](./img/time_windows.png "Time windows")
+
+## Multilayer Perceptron (MLP)
+
+The *multilayer perceptron* (also known as *fully-connected* or *dense*) neural network architecture is the most basic type of feed-forward architecture. As there are more advanced architectures for TSF, we currently recommended using the LSTM over the MLP. 
+
+The MPL consists of an input layer, several hidden layers of neurons, and the output layer. The neurons in successive layers are connected in a fully-connected manner meaning that each neuron in a layers is connected to all the outputs of neurons in the previous layer. There are no connections between the neurons in the same layer, and there are also no connections between layers which are not immediately successive.
+
+There can be one or multiple hidden layers, which determines the depth of the network. The deeper networks have higher capacity and are able to learn more complex tasks, but are also more prone to overfitting.   
+
+Each of the connections between the neurons in the network has an associated weight. The training algorithm updates the weights of the connections in order to find a mapping from the inputs to the outputs.
+
+As we work with a matrix of data in the input and the hidden layers are only lists of neurons, we have to flatten the inputs into a vector before we feed them into the network. Similarly, the outputs have to be reshaped from the output vector of the network to the time steps. 
+
+![MLP](./img/MLP.png "Multilayer perceptron")
+
+### Residual connections
+
+For TSF, adding a residual (skip) connection around the whole network might be useful. The outputs of the network are then added to the inputs which allows the network to model the difference between inputs and outputs instead of the values of the outputs. As we expect the inputs and outputs to differ only by a small amount, learning to predict the difference between inputs and outputs can be easier (smaller number of neurons is sufficient for good performance) than learning to predict the values of the outputs.
+
+Adding a residual connection around the entire network can be enabled (and even tuned) in the hyperparameters settings. 
+
+For our windowed dataset, we implement the residual connection by adding the values of the signals of the last time step of the input window to all the time steps of the output window. This means that the output signals have to be a subset of the input signals (which is recommended anyway).
+
+### Recommended hyperparameters
+
+The MLPs are a really basic architecture and usually perform worse than the more advanced architectures such as LSTM. It is also not clear how to set the hyperparameters for the best performance, we thus recommended leaving that to the tuner. Our default configuration of the hyperparameters is:
+
+| Hyperparameter                  | Default value |
+|---------------------------------|---------------|
+| Number of hidden layers         | 2-5 (tuned)   |
+| Number of neurons in each layer | 8-64 (tuned)  |
+| Predict differences             | tuned         |
+
+#### Related literature
+
+We base our recommendations on Lara-Benítez et al. [[2]](#2). They tested several architectures and hyperparameter configurations and the MLP performed the worst. The MLPs might be considered when the training time is crucial as they have the highest computational efficiency of the tested models, but they are still probably outperformed by the CNNs which offer better forecasting accuracy and not significantly worse training times.
+
+## Long Short-Term Memory (LSTM)
+
+The LSTM are the most common architecture of cells inside the recurrent neural networks (RNNs). They were introduced in 1997 by Hochreiter and Schmidhuber [[3]](#3). Great description of the LSTM can be found on the Colah’s blog [[4]](#4). We will not focus on the inside of the LSTM here. Rather, we will describe how LSTM cells are used in our RNN architecture for TSF.
+
+The RNNs are usually applied on sequences of data. One item (time step in case of TSF) from the sequence is given to the network cell at the time and the network produces an output for the item and keeps an inner state. The state is preserved when passing the next item from the sequence to the network as the new input.
+
+Depending on the application of the network, the outputs may be produced for each item in the sequence, or the state after inputting all the items is used as a representation of the whole sequence.
+
+Our architecture uses LSTM to produce a representation of the whole input sequence &ndash; the state of the last LSTM cell. Then, a dense layer is added to produce the outputs from the state.
+
+More than one layer of LSTM can be used to encode the sequence. In such case, the outputs of the first layer for each time step are used as the inputs to the next layer. The state of the last layer is the sequence representation.
+
+The picture shows an example of the architecture with two LSTM layers. For the purpose of the visualization, the LSTM layer has been unrolled, but notice that all the LSTM cells in each layer are actually the same LSTM cell with the input time steps fed one at the time.
+
+![LSTM](./img/LSTM.png "LSTM architecture")
+
+### Recommended hyperparameters
+
+| Hyperparameter                       | Default value   |
+|--------------------------------------|-----------------|
+| Number of LSTM layers                | 1-2 (tuned)     |
+| Number of neurons in each LSTM layer | 32-128* (tuned) |
+
+&ast; For higher number of input signals, we recommended setting the maximum to a higher value (such as 256). 
+
+#### Related literature
+
+Our recommendations are again based on Lara-Benítez et al. [[2]](#2). They analyzed that networks with 2 hidden layers of LSTM perform significantly better than networks with other number of hidden layers. Their analysis also shows that one hidden layer is better than three or more hidden layers.
+
+It should be noted that Lara-Benítez et al. [[2]](#2) only analyzed time series with one input/output signals. Vaidhyanathan [[5]](#5) in his predictions of a time series with 22 signals uses a single-layer LSTM with 294 neurons. We thus decided to recommend increasing the maximum number of neurons for series with multiple signals.
+
+# Architectures considered for future implementation
+
+## Convolutional Neural Networks (CNN)
+
+### Recommended hyperparameters
+
+#### Related literature
+
+## Encoder-Decoder (ED)
+
+LSTM decoder 
+
+MLP decoder
+
+### Recommended hyperparameters
+
+#### Related literature
+
+The results of experiments of Hewamalage et al. [[6]](#6) shown that the dense layer decoder (as we use in the LSTM architecture) performed better than the LSTM decoder, "owing to the error accumulation issue associated with teacher forcing by the decoder." They did not test the LSTM decoder without teacher forcing nor the MLP decoder.
+
+# Possible future improvements
+
+## Transfer learning
+
+## Hybrid models
+
+# References
+
+<a id="1">[1]</a>
+McCulloch, Warren S., and Walter Pitts. “A Logical Calculus of the Ideas Immanent in Nervous Activity.” The Bulletin of Mathematical Biophysics 5, no. 4 (December 1, 1943): 115–33. <https://doi.org/10.1007/BF02478259>.
+
+<a id="2">[2]</a>
+Lara-Benítez, Pedro, Manuel Carranza-García, and José C. Riquelme. “An Experimental Review on Deep Learning Architectures for Time Series Forecasting.” ArXiv:2103.12057 [Cs], April 8, 2021. <https://doi.org/10.1142/S0129065721300011>.
+
+<a id="3">[3]</a>
+Hochreiter, Sepp, and Jürgen Schmidhuber. “Long Short-Term Memory.” Neural Computation 9, no. 8 (November 15, 1997): 1735–80. <https://doi.org/10.1162/neco.1997.9.8.1735>.
+
+<a id="4">[4]</a>
+Olah, Christopher. “Understanding LSTM Networks.” colah’s blog, August 27, 2015. <https://colah.github.io/posts/2015-08-Understanding-LSTMs/>.
+
+<a id="5">[5]</a>
+Vaidhyanathan, Karthik. “Data-Driven Self-Adaptive Architecting Using Machine Learning.” Doctoral Thesis, GSSI Gran Sasso Science Institute, 2021. <https://iris.gssi.it/handle/20.500.12571/15976>.
+
+<a id="6">[6]</a>
+Hewamalage, Hansika, Christoph Bergmeir, and Kasun Bandara. “Recurrent Neural Networks for Time Series Forecasting: Current Status and Future Directions.” International Journal of Forecasting 37, no. 1 (2021): 388–427. <https://doi.org/10.1016/j.ijforecast.2020.06.008>.
+
+

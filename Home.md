@@ -6,4 +6,6 @@ Welcome to the ivis-core wiki!
     
 - [Basic concepts](Concepts)
 - [Visualization components](Visualization-components)
+- [Tasks and Jobs](Tasks-and-Jobs)
+- [Predictions (Forecasts)](Predictions)
 - [Examples](https://github.com/smartarch/ivis-core/tree/devel/examples)

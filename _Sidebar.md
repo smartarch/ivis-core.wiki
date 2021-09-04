@@ -12,6 +12,15 @@
 - [Introduction](Tasks-and-Jobs)
 - [Tasks API](Tasks-API)
 
+### Predictions
+
+- [Predictions](Predictions)
+- [Neural Networks](neural-networks/Neural-Networks)
+
+## Visualizations
+
+- [Visualization components](Visualization-components)
+
 ### Plotting Components
 - [*Common properties*](Common-properties)
 - [Line Chart](Line-Chart)
