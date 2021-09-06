@@ -111,11 +111,33 @@ The results of experiments of Hewamalage et al. [[6]](#6) shown that the dense l
 
 In the work of Cook and Hall [[8]](#8), the ED architecture performed the best. Unfortunately, they don't provide details on the number of units in the LSTM cells and other hyperparameters.
 
-# Possible future improvements
+# Possible future improvements and related work
 
 ## Transfer learning
 
+One of the issues for our application of the TSF task is that we have limited training data. Only the historical records for the predicted signal set are available for training, which might not be enough to train a deep neural network. The idea of *transfer learning* tries to solve this problem by using information from other time series. The network is first trained on a (big) dataset of time series and saved. When we want to do a prediction for a new signal set, we load the connection weights from this pre-trained model and only fine-tune them on the new time series. The idea is that all time series behave similarly to some extent, so using the training data from other time series might help improve predictions of our signal set.
+
+The downside of the transfer learning is that for each set of hyperparameters, a new pre-trained model has to be prepared. It is not easily possible to share the connection weights between models with a different number of neurons and thus different number of time series number of connections. However, this can be solved by providing only a few pre-trained models, differing in their complexity. In our use case, the model complexity can be the hyperparameter tuned by our tuner. 
+
+A similar idea can also be used when training a model for a dataset of multiple time series (which is not our use case). In the literature, such models are often referred to as global models &ndash; these are trained on all time series from the dataset. The global model can then be cloned and fine-tuned using local parameters for each time series in the dataset.
+
+Many works on transfer learning in TSF have been published recently, we want to mention some of them, even though most of these techniques are quite advanced and if we decided to add transfer learning to our framework, we would probably use only a simple method of pre-training and fine-tuning.
+He et al. [[9]](#9) investigate multi-source deep transfer learning for financial time series and propose two multi-source transfer learning methods.
+Ye and Dai [[10]](#10) propose a CNN-based transfer learning models with a time series similarity measure to select the appropriate source domain.
+Sagheer et al. [[11]](#11) created a LSTM-based transfer learning model for hierarchical time series (set of data sequences organized by aggregation constraints).
+Other literature references can also be found in Section 2.4 of Hewamalage et al. [[6]](#6).
+
+## Ensembles
+
+Another common approach to improve accuracy of the models is to use an ensemble of networks instead of just one network. Ensembles combine multiple weak learners together to generate a more robust prediction. One of the simplest ways to create an ensemble is bagging, proposed by Breiman [[#12]](#12), which trains the individual networks on a random subset of the original dataset. The use of bagging and bootstrapping for computing prediction intervals is summarized by Petneházi [[#13]](#13).
+
+A more advanced ensemble approach was proposed by Smyl [[14]](#14), who segmented the problem into two parts: developing a group of specialised RNN models, and ensembling them to derive a combined prediction.
+
 ## Hybrid models
+
+Hybrid methods combine neural network models together with other machine learning and statistical techniques. The M4 forecasting competition [[15]](#15) which analysed 61 forecasting methods on 100,000 time series showed the superiority of hybrid approaches that combine both statistical and machine learning features. The winning model was submitted by Smyl [[16]](#16) and it mixes the exponential smoothing with RNNs. The second-best model by Montero-Manso et al. [[17]](#17) propose an automated method for obtaining weighted forecast combinations using various forecasting methods.
+
+Tealab [[18]](#18) provides a systematic review of recent neural networks models for TSF, most of which are hybrid models.
 
 # References
 
@@ -143,5 +165,32 @@ The TensorFlow Authors. “Time Series Forecasting.” TensorFlow. Accessed Sept
 <a id="8">[8]</a>
 Cook, Thomas R., and Aaron Smalter Hall. “Macroeconomic Indicator Forecasting with Deep Neural Networks.” Accessed August 29, 2021. <https://www.kansascityfed.org/research/research-working-papers/macroeconomic-indicator-forecasting-deep-neural-networks-2017/>.
 
+<a id="9">[9]</a>
+He, Qi-Qiao, Patrick Cheong-Iao Pang, and Yain-Whar Si. “Multi-Source Transfer Learning with Ensemble for Financial Time Series Forecasting.” In 2020 IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT), 227–33, 2020. <https://doi.org/10.1109/WIIAT50758.2020.00034>.
 
+<a id="10">[10]</a>
+Ye, Rui, and Qun Dai. “Implementing Transfer Learning across Different Datasets for Time Series Forecasting.” Pattern Recognition 109 (January 1, 2021): 107617. <https://doi.org/10.1016/j.patcog.2020.107617>.
 
+<a id="11">[11]</a>
+Sagheer, Alaa, Hala Hamdoun, and Hassan Youness. “Deep LSTM-Based Transfer Learning Approach for Coherent Forecasts in Hierarchical Time Series.” Sensors 21, no. 13 (January 2021): 4379. <https://doi.org/10.3390/s21134379>.
+
+<a id="12">[12]</a>
+Breiman, Leo. “Bagging Predictors.” Machine Learning 24, no. 2 (August 1, 1996): 123–40. <https://doi.org/10.1007/BF00058655>.
+
+<a id="13">[13]</a>
+Petneházi, Gábor. “Recurrent Neural Networks for Time Series Forecasting.” ArXiv:1901.00069 [Cs, Stat], December 31, 2018. http://arxiv.org/abs/1901.00069.
+
+<a id="14">[14]</a>
+Smyl, Slawek. “Ensemble of Specialized Neural Networks for Time Series Forecasting.” Cairns, 2017. <https://forecasters.org/wp-content/uploads/gravity_forms/7-c6dd08fee7f0065037affb5b74fec20a/2017/07/smyl_slawek_ISF2017.pdf>.
+
+<a id="15">[15]</a>
+Makridakis, Spyros, Evangelos Spiliotis, and Vassilios Assimakopoulos. “The M4 Competition: 100,000 Time Series and 61 Forecasting Methods.” International Journal of Forecasting, M4 Competition, 36, no. 1 (January 1, 2020): 54–74. <https://doi.org/10.1016/j.ijforecast.2019.04.014>.
+
+<a id="16">[16]</a>
+Smyl, Slawek. “A Hybrid Method of Exponential Smoothing and Recurrent Neural Networks for Time Series Forecasting.” International Journal of Forecasting, M4 Competition, 36, no. 1 (January 1, 2020): 75–85. <https://doi.org/10.1016/j.ijforecast.2019.03.017>.
+
+<a id="17">[17]</a>
+Montero-Manso, Pablo, George Athanasopoulos, Rob J. Hyndman, and Thiyanga S. Talagala. “FFORMA: Feature-Based Forecast Model Averaging.” International Journal of Forecasting, M4 Competition, 36, no. 1 (January 1, 2020): 86–92. <https://doi.org/10.1016/j.ijforecast.2019.02.011>.
+
+<a id="18">[18]</a>
+Tealab, Ahmed. “Time Series Forecasting Using Artificial Neural Networks Methodologies: A Systematic Review.” Future Computing and Informatics Journal 3, no. 2 (December 1, 2018): 334–40. <https://doi.org/10.1016/j.fcij.2018.10.003>.
