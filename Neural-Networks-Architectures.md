@@ -129,7 +129,7 @@ Other literature references can also be found in Section 2.4 of Hewamalage et al
 
 ## Ensembles
 
-Another common approach to improve accuracy of the models is to use an ensemble of networks instead of just one network. Ensembles combine multiple weak learners together to generate a more robust prediction. One of the simplest ways to create an ensemble is bagging, proposed by Breiman [[#12]](#12), which trains the individual networks on a random subset of the original dataset. The use of bagging and bootstrapping for computing prediction intervals is summarized by Petneházi [[#13]](#13).
+Another common approach to improve accuracy of the models is to use an ensemble of networks instead of just one network. Ensembles combine multiple weak learners together to generate a more robust prediction. One of the simplest ways to create an ensemble is bagging, proposed by Breiman [[12]](#12), which trains the individual networks on a random subset of the original dataset. The use of bagging and bootstrapping for computing prediction intervals is summarized by Petneházi [[13]](#13).
 
 A more advanced ensemble approach was proposed by Smyl [[14]](#14), who segmented the problem into two parts: developing a group of specialised RNN models, and ensembling them to derive a combined prediction.
 

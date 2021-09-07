@@ -41,6 +41,6 @@ For a quick start, the default parameters should be fine. More details about the
 
 ## Training parameters
 
-The default settings should be reasonable for a quick start. More details about the settings can be found in the [Tutorial](Neural-Networks-Tutorial.md).
+The default settings should be reasonable for a quick start. More details about the settings can be found on the [Add Model](Neural-Networks-Add-Model.md) page.
 
 Keep all the checkboxes checked and click on the *Save and leave* button to start the training. When the training completes, the predictions should be available in the created signal sets (which contain the name of the model in their name, so they can be easily found).
