@@ -30,7 +30,13 @@ Adding a residual connection around the entire network can be enabled (and even 
 
 For our windowed dataset, we implement the residual connection by adding the values of the signals of the last time step of the input window to all the time steps of the output window. This means that the output signals have to be a subset of the input signals (which is recommended anyway).
 
-### Recommended hyperparameters
+### Hyperparameters
+
+* *Hidden layers* sets the number of hidden layers and the number of neurons in the layers. The counts of neurons in layers are repeated if more layers than specified neuron counts are needed (as described in the [documentation to tunable settings](Neural-Networks-Add-Model#tunable-settings-and-parameters)).
+
+* If *Predict differences* is checked, a residual connection is added around the MLP network. This parameter can also be tuned automatically.
+
+#### Recommended hyperparameters
 
 The MLPs are a really basic architecture and usually perform worse than the more advanced architectures such as LSTM. It is also not clear how to set the hyperparameters for the best performance, we thus recommended leaving that to the tuner. Our default configuration of the hyperparameters is:
 
@@ -60,7 +66,11 @@ The picture shows an example of the architecture with two LSTM layers. For the p
 
 ![LSTM](img/nn_LSTM.png "LSTM architecture")
 
-### Recommended hyperparameters
+### Hyperparameters
+
+* *LSTM layers* sets the number of LSTM layers and the number of units in each layer.
+
+#### Recommended hyperparameters
 
 | Hyperparameter                       | Default value   |
 |--------------------------------------|-----------------|
