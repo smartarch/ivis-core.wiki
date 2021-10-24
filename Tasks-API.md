@@ -97,12 +97,15 @@ print(json.dumps(data, indent=4, sort_keys=True))
     }
 }
 ```
-There are 5 main JSON objects in incoming data: 
-- `params`
+There are 8 main JSON objects in the incoming data: 
+- `accessToken`
+- `context`
 - `entities`
-- `state`
-- `owned`
 - `es`
+- `owned`
+- `params`
+- `server`
+- `state`
 
 `params` are parameters from the job being run that were set previously in GUI of the job's settings page. It is always a pair of parameter's identifier and selected value.
  
