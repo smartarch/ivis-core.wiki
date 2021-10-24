@@ -107,9 +107,14 @@ There are 8 main JSON objects in the incoming data:
 - `server`
 - `state`
 
+`accessToken` is token that can be used to access REST API of the core system.
+
+`context` contains information about current run.
+
+`entities` have 2 JSON objects, `signalSets` and `signals`. Each signal set found in the parameters of the job (or being owned) is listed in the `signalSets` under his CID with its properties (`index` is corresponding index in the ElasticSearch). Each signal found in the parameters (or being owned) has its properties listed in the `signals` object with path `signal_set_cid`->`signal_cid` (`field` is field in ElasticSearch in the index of its signal set).
+
 `params` are parameters from the job being run that were set previously in GUI of the job's settings page. It is always a pair of parameter's identifier and selected value.
- 
-`entities` have 2 JSON objects, `signalSets` and `signals`. Each signal set found in the parameters of the job is listed in the `signalSets` under his CID with 3 properties, `index`, that is corresponding index in the ElasticSearch, `name` and `namespace`. Each signal found in the parameters is listed in the `signals` object under CID of the signal set it belongs to under its CID with 3 properties, `field`, that is field in ElasticSearch in the index of its signal set, `name` and `namespace`.
+
 
 `state` is job's state stored in the ElasticSearch. Content of `state` depends completely on what is stored there in the job's code. More on that later. 
 
