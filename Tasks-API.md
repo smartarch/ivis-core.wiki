@@ -113,14 +113,15 @@ There are 8 main JSON objects in the incoming data:
 
 `entities` have 2 JSON objects, `signalSets` and `signals`. Each signal set found in the parameters of the job (or being owned) is listed in the `signalSets` under his CID with its properties (`index` is corresponding index in the ElasticSearch). Each signal found in the parameters (or being owned) has its properties listed in the `signals` object with path `signal_set_cid`->`signal_cid` (`field` is field in ElasticSearch in the index of its signal set).
 
-`params` are parameters from the job being run that were set previously in GUI of the job's settings page. It is always a pair of parameter's identifier and selected value.
-
-
-`state` is job's state stored in the ElasticSearch. Content of `state` depends completely on what is stored there in the job's code. More on that later. 
+`es` contains information about ElasticSearch instance. Under `host` is host's address and under `port` is port it is listening on.
 
 `owned` contains all the entities created by this job. This process is described in the requests section.
 
-`es` contains information about ElasticSearch instance. Under `host` is host's address and under `port` is port it is listening on.
+`params` are parameters from the job being run that were set previously in GUI of the job's settings page. It is always a pair of parameter's identifier and selected value.
+
+`server` contains information about IVIS instance like its URLs.
+
+`state` is job's state stored in the ElasticSearch. Content of `state` depends completely on what is stored there in the job's code. More on that later. 
 
 ### Job requests
 Job can send request to the IVIS core. Requests are accepted on the file descriptor 3 in JSON format and answer is received on the standard input. There are 2 types of requests job can send:
