@@ -1,5 +1,7 @@
 This section describes the task API for communication with IVIS core. IVIS currently supports only Python for programming tasks (that will likely change in the future); therefore examples will be shown only for this case.
 
+**WARNING: If you are just interested in using the tasks you don't have to study the API details deeply. We have python package that handles it for you! Details below.**
+
 ## Task code
 For our code to be useful in the IVIS framework we need a way to communicate with IVIS core. All the communication is set up in a task's code. There will be explanation for the underlying technical details but you won't use them during actual development as you will be using the IVIS python package. This package significantly simplifies all communication with IVIS core.
 
@@ -289,6 +291,35 @@ params = ivis.params
 entities = ivis.entities
 owned = ivis.owned
 ```
+
+Example code accessing property:
+```python
+import json
+from ivis import ivis
+
+print(json.dumps(ivis.entities["signalSets"]["process1"], indent=4, sort_keys=True))
+```
+
+would give you:
+```json
+"set1": {
+   "cid": "set1",
+  "created": "2020-06-15T08:57:33.000Z",
+  "description": null,
+  "id": 1,
+  "index": "signal_set_1",
+  "kind": "time_series",
+  "metadata": null,
+  "name": "set1",
+  "namespace": 1,
+  "record_id_template": "{{toISOString ts}}",
+  "settings": "{\"ts\":\"ts\"}",
+  "state": "{\"indexing\":{\"status\":0}}",
+  "type": "normal"
+}
+```
+
+Similarly you can access others.
 
 ### Task requests
 There are several helper functions for task's requests. For creating signal sets and signals there are:
