@@ -6,53 +6,95 @@ For our code to be useful in the IVIS framework we need a way to communicate wit
 ## API details
 
 ### Primary attributes 
-Each job once started receives attributes in JSON format on the standard input, file descriptor 0. Example of data:
+Each job once started receives attributes in JSON format on the standard input, file descriptor 0. Here is a simple code for task to see what the input data are:
+```python
+import sys
+import json
+
+data = json.loads(sys.stdin.readline())
+print(json.dumps(data, indent=4, sort_keys=True))
+```
+
+ Example of data:
 ```json
 {
-  "params": {
-    "sigSet": "example_set",
-    "ts_signal": "ts",
-    "source_signal": "source"
-  },
-  "entities": {
-    "signalSets": {
-      "example_set": {
-        "index": "signal_set_1",
-        "name": "Example set",
-        "namespace": 1
-      }
+    "accessToken": "xxxxxx",
+    "context": {
+        "jobId": 1
     },
-    "signals": {
-      "example_set": {
-        "source": {
-          "field": "s1",
-          "name": "Source of values",
-          "namespace": 1
+    "entities": {
+        "signalSets": {
+            "created_set_1": {
+                "cid": "created_set_1",
+                "created": "2021-10-24T18:48:24.000Z",
+                "description": "Example created set",
+                "id": 2,
+                "index": "signal_set_2",
+                "kind": "generic",
+                "metadata": null,
+                "name": "created_set_1",
+                "namespace": 1,
+                "record_id_template": null,
+                "settings": "{}",
+                "state": "{\"indexing\":{\"status\":0}}",
+                "type": "computed"
+            },
+            "set1": {
+                "cid": "set1",
+                "created": "2020-06-15T08:57:33.000Z",
+                "description": null,
+                "id": 1,
+                "index": "signal_set_1",
+                "kind": "time_series",
+                "metadata": null,
+                "name": "set1",
+                "namespace": 1,
+                "record_id_template": "{{toISOString ts}}",
+                "settings": "{\"ts\":\"ts\"}",
+                "state": "{\"indexing\":{\"status\":0}}",
+                "type": "normal"
+            }
         },
-        "ts": {
-          "field": "s2",
-          "name": "Timestamp",
-          "namespace": 1
+        "signals": {
+            "created_set_1": {
+                "created_signal": {
+                    "cid": "created_signal",
+                    "created": "2021-10-24T18:48:25.000Z",
+                    "description": "created_signal",
+                    "field": "s2",
+                    "id": 2,
+                    "indexed": 0,
+                    "name": "created_signal",
+                    "namespace": 1,
+                    "set": 2,
+                    "settings": "{}",
+                    "source": "job",
+                    "type": "double",
+                    "weight_edit": null,
+                    "weight_list": null
+                }, 
+            }
         }
-      }
+    },
+    "es": {
+        "host": "localhost",
+        "port": "9200"
+    },
+    "owned": {
+        "signalSets": {
+            "created_set_1": {}
+        }
+    },
+    "params": {
+        "sigSet": "set1"
+    },
+    "server": {
+        "sandboxUrlBase": "http://localhost:8444",
+        "trustedUrlBase": "http://localhost:8443"
+    },
+    "state": {
+        "test": "test"
     }
-  },
-  "state": {
-    "created_set": {
-      "index": "signal_set_2",
-      "type": "_doc",
-      "fields": {
-        "created_signal": "s3"
-      }
-    }
-  },
-  "owned": {
-    "signalSets": {}
-  },
-  "es": {
-    "host": "localhost",
-    "port": "9200"
-  }
 }
 ```
 There are 5 main JSON objects in incoming data: 
