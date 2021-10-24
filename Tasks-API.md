@@ -335,7 +335,14 @@ ivis.create_signals(signal_sets=None, signals=None)
 ```
 At least one of `signal_sets` or `signals` have to be set. On successful creation `owned` and `entities` attributes are updated with received specs of the newly created entities.
 
-There is also function for storing state.
+There is also function for storing state. State can be dictionary with whatever data you need.
 ```python
 ivis.store_state(state)
+```
+
+You can also work with files. `upload_file` will store and associate given file with current job. `get_job_file` will request file with given `id`.
+
+```python
+ivis.upload_file(file):
+ivis.get_job_file(id):
 ```
