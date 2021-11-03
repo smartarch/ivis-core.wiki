@@ -6,4 +6,4 @@ To quickly create a new neural network prediction model, we provide a [Neural Ne
 
 The list of the implemented neural network architectures can be found in [Neural Networks Architectures](Neural-Networks-Architectures).
 
-When the prediction is created, a [Model overview](Neural-Networks-Model-Overview.md) page is available with the results of the training and options to enable and disable automatic predictions.
+When the prediction is created, a [Model overview](Neural-Networks-Model-Overview) page is available with the results of the training and options to enable and disable automatic predictions.

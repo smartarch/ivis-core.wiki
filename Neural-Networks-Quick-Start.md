@@ -1,4 +1,4 @@
-This page provides the quickest description for setting up the neural network predictions. We continue the guide for creating a new prediction model from the [Predictions](Predictions.md) page:
+This page provides the quickest description for setting up the neural network predictions. We continue the guide for creating a new prediction model from the [Predictions](Predictions) page:
 
 >1. Go to *Settings*.
 >2. Open *Signal Sets* settings.
@@ -33,18 +33,18 @@ For each signal, settings can be specified. The *Data type* can be left with the
 
 ## Neural Network architecture
 
-We recommend using the *LSTM* architecture (default). To learn more about the available architectures, see the [Neural Networks Architectures](Neural-Networks-Architectures.md). 
+We recommend using the *LSTM* architecture (default). To learn more about the available architectures, see the [Neural Networks Architectures](Neural-Networks-Architectures). 
 
 ## Neural Network hyperparameters
 
-For a quick start, the default parameters should be fine. More details about the available hyperparameters for each architecture can be found on the [Neural Networks Architectures](Neural-Networks-Architectures.md) page.
+For a quick start, the default parameters should be fine. More details about the available hyperparameters for each architecture can be found on the [Neural Networks Architectures](Neural-Networks-Architectures) page.
 
 ## Training parameters
 
-The default settings should be reasonable for a quick start. More details about the settings can be found on the [Add Model](Neural-Networks-Add-Model.md) page.
+The default settings should be reasonable for a quick start. More details about the settings can be found on the [Add Model](Neural-Networks-Add-Model) page.
 
 ## Save and start training
 
-Keep all the checkboxes checked and click on the *Save and leave* button to start the training. This will redirect you to the [Model overview](Neural-Networks-Model-Overview.md) page where the progress and the results of the training are shown.
+Keep all the checkboxes checked and click on the *Save and leave* button to start the training. This will redirect you to the [Model overview](Neural-Networks-Model-Overview) page where the progress and the results of the training are shown.
 
 When the training completes, the predictions should be available in the created signal sets (which contain the name of the model in their name, so they can be easily found).

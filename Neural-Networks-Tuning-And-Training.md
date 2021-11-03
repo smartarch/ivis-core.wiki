@@ -2,7 +2,7 @@ When a new prediction model is created, it must first be trained on the availabl
 
 # Hyperparameter Tuning
 
-Each of the available neural network [architectures](Neural-Networks-Architectures.md) has a set of hyperparameters. These are for example the number of hidden layers, the number of neurons in the hidden layer, and so on. Furthermore, some of the parameters for the training of the network are hyperparameter and can be tuned, such as the learning rate.
+Each of the available neural network [architectures](Neural-Networks-Architectures) has a set of hyperparameters. These are for example the number of hidden layers, the number of neurons in the hidden layer, and so on. Furthermore, some of the parameters for the training of the network are hyperparameter and can be tuned, such as the learning rate.
 
 Our approach uses the Keras Tuner [[1]](#1) to search for the best available set of hyperparameters in terms of the RMSE loss of the trained network. The tuner runs several trials with different configurations of the hyperparameters and selects the best configuration. In each trial, a neural network is trained (see details below) and tested to assess its performance. The number of trials can be set by the *Max tuning trials* setting when creating the prediction.
 

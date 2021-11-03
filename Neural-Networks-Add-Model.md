@@ -20,7 +20,7 @@ The training parameters set the settings for the [Tuning and Training](Neural-Ne
 
 *Time interval for training data* can be set to use only a portion of the data for the model training. By default, all the data are used.
 
-The *Start training immediately* and *Enable automatic predictions* check boxes can be used to influence how the prediction model is trained and used. If *Start training immediately* is checked (recommended), the training job starts immediately after the form is submitted. Otherwise, it must be started by hand from the [Model overview](Neural-Networks-Model-Overview.md) page. If *Enable automatic predictions* is checked (recommended), predictions are generated automatically when new data are added to the signal set. This can be enabled and disabled also from the [Model overview](Neural-Networks-Model-Overview.md) page. Regarding the automatic predictions, the *Minimal interval between generating new predictions* can be set. This option is useful for data with high frequency of newly incoming records as it prevents the prediction job from running too often and consuming too many resources.
+The *Start training immediately* and *Enable automatic predictions* check boxes can be used to influence how the prediction model is trained and used. If *Start training immediately* is checked (recommended), the training job starts immediately after the form is submitted. Otherwise, it must be started by hand from the [Model overview](Neural-Networks-Model-Overview) page. If *Enable automatic predictions* is checked (recommended), predictions are generated automatically when new data are added to the signal set. This can be enabled and disabled also from the [Model overview](Neural-Networks-Model-Overview) page. Regarding the automatic predictions, the *Minimal interval between generating new predictions* can be set. This option is useful for data with high frequency of newly incoming records as it prevents the prediction job from running too often and consuming too many resources.
 
 ### Advanced tuning parameters
 
@@ -38,7 +38,7 @@ The *Training epochs* sets the maximum number of epochs of the training. If the 
 
 ## Saving and cloning the model
 
-The prediction model can be saved using the *Save and leave* button. After that, the [Model overview](Neural-Networks-Model-Overview.md) page is displayed. If the *Start training immediately* checkbox was checked, the training of the model starts and the progress of the training is displayed on the overview page.
+The prediction model can be saved using the *Save and leave* button. After that, the [Model overview](Neural-Networks-Model-Overview) page is displayed. If the *Start training immediately* checkbox was checked, the training of the model starts and the progress of the training is displayed on the overview page.
 
 From the overview page, a copy of the model can be created using the *New model with same settings* button. Before the copy is saved, the same screen as for creating the model is shown, but with all the settings copied from the other prediction. This is useful when one wants to test several sets of hyperparameters and leave all the other settings the same.
 
