@@ -1,5 +1,11 @@
 This page provides a more detailed description of the settings which can be set when adding a new prediction model. Please look at the [Quick Start](Neural-Networks-Quick-Start) guide first for an overview on how a new prediction is created. The [general model settings](Neural-Networks-Quick-Start#Model-settings), [prediction parameters](Neural-Networks-Quick-Start#Prediction-parameters) and [signals](Neural-Networks-Quick-Start#Signals) are described there. Here, we will follow with the more advanced settings.
 
+## Signals
+
+As described in the [Quick Start](Neural-Networks-Quick-Start#Signals), several properties of the signals can be specified.
+
+Automatic preprocessing of the signals is performed before feeding them into the neural network. For numerical signals, if minimum or maximum is specified, the min-max normalization is used &ndash; scaling the data into the interval [0, 1] &ndash; otherwise, the mean-std normalization is used &ndash; the data are scaled so that their mean is 0 and standard deviation is 1. For categorical signals, one-hot encoding is used.
+
 ## Tunable settings and parameters
 
 Some settings are tunable by the [hyperparameter tuner](Neural-Networks-Tuning-And-Training#Hyperparameter-Tuning). That means that their value is automatically optimized for the best model accuracy. For these settings, the radio buttons *Fixed* and *Tuned* can be used to either specify a fixed value, or let the tuner search for the best value automatically.

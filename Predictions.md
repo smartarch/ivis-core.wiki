@@ -20,6 +20,8 @@ The ARIMA models are described in detail in [Miroslav Hrabal's bachelor thesis](
 
 The artificial neural networks are a popular machine learning tool for various applications. In IVIS, neural networks can be used to create predictions of multiple signals from the same signal set at the same time. See the more detailed documentation for the [Neural Networks](Neural-Networks).
 
+**Note that the neural-network-based predictions are an optional feature and have to be [enabled](Neural-Networks#Enabling-neural-networks) by the server admin.**
+
 ## Signal sets with generated predictions
 
 For each prediction model, several signal sets are created and the generated predictions are saved to them. 

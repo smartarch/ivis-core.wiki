@@ -10,8 +10,15 @@ A job holds configuration for a task. There can be multiple jobs for the same ta
 # Triggers
 The framework provides UI for coding and mechanism for running jobs when given conditions are met. Such conditions include:
 
-    Periodic trigger - run job once every set period of time
-    Signal set trigger - run if new data are added to selected signal set
-    Minimal interval - on execution command job runs only if set interval has passed since the last run
-    Delay - on execution command job waits given period of time before running
+* Periodic trigger - run job once every set period of time
+* Signal set trigger - run if new data are added to selected signal set
+* Minimal interval - on execution command job runs only if set interval has passed since the last run
+* Delay - on execution command job waits given period of time before running
 
+# API
+
+The API for task developers is described in [Tasks API](Tasks-API).
+
+## Troubleshooting tasks
+
+If the task environment doesn't build correctly, it might sometimes help to modify it manually. This is intended only for IVIS instance admins with direct access to the server. See details in [Troubleshooting tasks](Tasks-Troubleshooting).
