@@ -27,7 +27,7 @@ Overall, if we set the *Aggregation interval*, the signal set becomes a sequence
 
 ## Signals
 
-Here, one can select the signals one want to make predictions for &ndash; the *Target signals*. The *Input signals* are used as the inputs of the neural network used to compute the predictions. Often, the *Input signals* and the *Target signals* are the same, but more signals can be added to the *Input signals* to try to create a better prediction.
+Here, one can select the signals one wants to make predictions for &ndash; the *Target signals*. The *Input signals* are used as the inputs of the neural network used to compute the predictions. Often, the *Input signals* and the *Target signals* are the same, to facilitate the model setup, this is the default option. To select different input signals, uncheck the *Same inputs as targets* checkbox.
 
 For each signal, settings can be specified. The *Data type* can be left with the default *Automatic* value. The *Minimum* and *Maximum value* can be specified if one knows some information about the signal, e.g. if the signal is a percentage, the minimum and maximum can be set to `0` and `100`. The *Minimum* and *Maximum value* can be left empty to infer the information from the data. Lastly, the *Aggregation* can be specified if the *Aggregation interval* is specified. The aggregation is used to aggregate the records from the aggregation interval to produce a value used by the neural network.
 
