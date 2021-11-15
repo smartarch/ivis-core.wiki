@@ -1,9 +1,9 @@
 This section describes the task API for communication with IVIS core. IVIS currently supports only Python for programming tasks (that will likely change in the future); therefore examples will be shown only for this case.
 
-**WARNING: If you are just interested in using the tasks you don't have to study the API details deeply. We have python package that handles it for you! Details below.**
+**WARNING: If you are just interested in using the tasks you don't have to study the API details deeply. We have a Python package that handles it for you! Details [below](#IVIS-python-package).**
 
 ## Task code
-For our code to be useful in the IVIS framework we need a way to communicate with IVIS core. All the communication is set up in a task's code. There will be explanation for the underlying technical details but you won't use them during actual development as you will be using the IVIS python package. This package significantly simplifies all communication with IVIS core.
+For our code to be useful in the IVIS framework we need a way to communicate with IVIS core. All the communication is set up in a task's code. There will be explanation for the underlying technical details but you won't use them during actual development as you will be using the IVIS Python package. This package significantly simplifies all communication with IVIS core.
 
 ## API details
 
@@ -276,8 +276,8 @@ Once the requested signal sets or signals are created they appear in the `owned`
 }
 ```
 
-## IVIS python package
-Instead of using the described API directly we will utilize IVIS python package. This library simplifies communication with the IVIS core. First we have to import it:
+## IVIS Python package
+Instead of using the described API directly we will utilize IVIS Python package. This library simplifies communication with the IVIS core. First we have to import it:
 
 ```python
 from ivis import ivis
@@ -346,3 +346,7 @@ You can also work with files. `upload_file` will store and associate given file 
 ivis.upload_file(file):
 ivis.get_job_file(id):
 ```
+
+### Submodule for neural networks
+
+The package has a submodule `ivis.nn` which can be used to create prediction models based on neural networks. It is used by the [Prediction](Predictions#Neural-Networks) models available in IVIS. Details can be found in the [README.md](https://github.com/smartarch/ivis-core/blob/nn-mt/server/lib/tasks/python/ivis/ivis/nn/README.md) file in the directory with the package code.
