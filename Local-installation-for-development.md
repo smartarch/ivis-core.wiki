@@ -54,13 +54,15 @@ All endpoints (trusted, sandbox, public) will provide only HTTP as follows:
     bash setup/install-ubuntu1804-local.sh
     ```
 
-5. Start the server for development (or run `start.sh`).
+5. Create file `server/config/development.yaml` and copy `mysql` configuration from `server/config/production.yaml` to `server/config/development.yaml`.
+
+6. Start the server for development (or run `start.sh`).
     ```
     cd server
     NODE_ENV=development node index.js
     ```
 
-6. Compile the client.
+7. Compile the client.
     ```
     cd client
     npm run build
@@ -71,6 +73,6 @@ All endpoints (trusted, sandbox, public) will provide only HTTP as follows:
     npm run watch
     ```
 
-7. Open the trusted endpoint (like `http://localhost:8080`)
+8. Open the trusted endpoint (like `http://localhost:8080`)
 
-8. Authenticate as `admin`:`test`
+9. Authenticate as `admin`:`test`
