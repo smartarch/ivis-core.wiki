@@ -54,7 +54,7 @@ All endpoints (trusted, sandbox, public) will provide only HTTP as follows:
     bash setup/install-ubuntu1804-local.sh
     ```
 
-5. Create file `server/config/development.yaml` and copy `mysql` configuration from `server/config/production.yaml` to `server/config/development.yaml`.
+5. Create file `server/config/development.yaml` and copy `www` and `mysql` configuration from `server/config/production.yaml` to `server/config/development.yaml`.
 
 6. Start the server for development (or run `start.sh`).
     ```
