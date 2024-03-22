@@ -97,11 +97,7 @@ Create new run configuration of the `JavaScript Debug` type and set the followin
 - `Remote URLs of local files`:
   - add one entry with
     - `File/Directory`: `client/src` (the full absolute path might be necessary)
-    - `Remote URL`: `webpack:///./src`
-  - when working with a wrapper project around `ivis-core`, also add
-    - `File/Directory`: `ivis-core/client/src` (the full absolute path might be necessary)
-    - `Remote URL`: `webpack:///../ivis-core/client/src`
-- (optional): add the "Compilation" configuration created in the previous step to the `Before launch` tasks
+    - `Remote URL`: `http://localhost:8080/`
 
 ### Server
 
