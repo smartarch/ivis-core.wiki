@@ -9,3 +9,7 @@ Welcome to the ivis-core wiki!
 - [Tasks and Jobs](Tasks-and-Jobs)
 - [Predictions (Forecasts)](Predictions)
 - [Examples](https://github.com/smartarch/ivis-core/tree/devel/examples)
+
+- For Developers
+  - [Development Tips and Tricks](Development-Tips-and-Tricks)
+  - [FAQ](FAQ)
