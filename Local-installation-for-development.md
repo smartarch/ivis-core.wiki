@@ -87,11 +87,11 @@ We recommend using [WebStorm](https://www.jetbrains.com/webstorm/) for developme
 
 #### Compilation
 
-The client needs to be (incrementaly) compiled using the `npm run watch` command. The easiest way to set it up as a run configuration in WebStorm is to open the `client/package.json` file and click on the `Run` button (green arrow) next to the `"watch"` script (line 13).
+The client needs to be (incrementally) compiled using the `npm run watch` command. The easiest way to set it up as a run configuration in WebStorm is to open the `client/package.json` file and click on the `Run` button (green arrow) next to the `"watch"` script (line 13).
 
 #### In browser debugging
 
-Create new run configuration of the `JavaScript Debug` type and set the following properties:
+Create a new run configuration of the `JavaScript Debug` type and set the following properties:
 
 - `URL`: `http://localhost:8080/`
 - `Remote URLs of local files`:
@@ -99,9 +99,17 @@ Create new run configuration of the `JavaScript Debug` type and set the followin
     - `File/Directory`: `client/src` (the full absolute path might be necessary)
     - `Remote URL`: `http://localhost:8080/`
 
+If this doesn't work (the execution doesn't pause at breakpoints), try changing the `Remote URLs of local files` to:
+- one entry with
+  - `File/Directory`: `client/src` (the full absolute path might be necessary)
+  - `Remote URL`: `webpack:///./src`
+- when working with a wrapper project around `ivis-core`, also add
+  - `File/Directory`: `ivis-core/client/src` (the full absolute path might be necessary)
+  - `Remote URL`: `webpack:///../ivis-core/client/src`
+
 ### Server
 
-Create new run configuration of the `Node.js` type and set the following properties:
+Create a new run configuration of the `Node.js` type and set the following properties:
 
 - `Node interpreter`: select the correct Node interpreter. When working with WSL, you might want to use the Node interpreter from WSL: `Add...` -> `Add WSL...`
 - `Working directory`: `server` (the full absolute path might be necessary)
